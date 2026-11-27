@@ -1,0 +1,279 @@
+/* Entrance palette. Timing and wording are configured in entrance.js. */
+.wedding-entrance {
+  --entrance-ivory: #fff7e9;
+  --entrance-pink: #f8e9e3;
+  --entrance-gold: #bd9557;
+  --entrance-ink: #523329;
+  --entrance-burgundy: #742e37;
+  --entrance-forest: #263e30;
+  --entrance-doors-duration: 2400ms;
+  --entrance-card-duration: 1100ms;
+  --entrance-reduced-duration: 180ms;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100vh;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: #35281e;
+  color: var(--entrance-ivory);
+  font-family: var(--sans);
+  overscroll-behavior: contain;
+}
+.wedding-entrance::backdrop { background: #35281e; }
+html.entrance-active { overflow: hidden; }
+.wedding-entrance :focus-visible { outline: 2px solid #f6cf8c; outline-offset: 5px; }
+.entrance-skip {
+  position: absolute;
+  z-index: 20;
+  top: max(.8rem, env(safe-area-inset-top));
+  right: max(1rem, env(safe-area-inset-right));
+  min-height: 2.75rem;
+  padding: .5rem 1rem;
+  border: 1px solid #edd3a742;
+  border-radius: 2rem;
+  background: #21160ec9;
+  color: #f5e6d0;
+  font-size: .875rem;
+  transition: background .2s;
+}
+.entrance-skip:hover { background: #5b3b28; }
+.entrance-stage { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; height: 100%; overflow: hidden; place-items: center; isolation: isolate; }
+.entrance-wall {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 35%, #bd8b4b26, transparent 49%),
+    linear-gradient(0deg, #1b1713 0%, transparent 20%),
+    repeating-linear-gradient(90deg, transparent 0 13.9rem, #d1aa7020 14rem, transparent 14.06rem 14.15rem),
+    radial-gradient(ellipse at 50% 30%, #756044, #403426 65%, #251f19);
+}
+.entrance-wall::after { position: absolute; inset: 0; background: radial-gradient(ellipse, transparent 40%, #130c0670); content: ''; }
+.entrance-stage::after {
+  position: absolute;
+  z-index: -1;
+  inset: auto 0 0;
+  height: 17%;
+  background: radial-gradient(ellipse at 50% 0%, #d1a56730, transparent 65%), linear-gradient(#5b4c3d, #28211c);
+  border-top: 1px solid #d4b4842b;
+  content: '';
+}
+.entrance-doorway {
+  position: relative;
+  width: min(48rem, 89vw, calc((100dvh - 4rem) * .8));
+  aspect-ratio: 4 / 5;
+  margin-top: -1.4rem;
+  filter: drop-shadow(0 1.4rem 2rem #10090466);
+}
+.entrance-aperture { position: absolute; inset: 19.2% 10% 3.2%; perspective: 2200px; }
+.entrance-scene {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 25%, #9a9c6559, transparent 65%),
+    repeating-linear-gradient(45deg, transparent 0 19px, #dfc68d0a 20px, transparent 21px 40px),
+    repeating-linear-gradient(-45deg, transparent 0 19px, #dfc68d0a 20px, transparent 21px 40px),
+    #293a2d;
+  box-shadow: inset 0 0 2.5rem #0d211bb3;
+}
+.entrance-scene::before { position: absolute; inset: 2.5%; border: 1px solid #e7c27c66; border-radius: 47% 47% 0 0; content: ''; }
+.entrance-scene::after { position: absolute; inset: 0; background: radial-gradient(circle at 8% 42%, #ffdf8a70 0 1px, transparent 3px), radial-gradient(circle at 92% 27%, #ffdf8a80 0 1px, transparent 3px), radial-gradient(circle at 6% 14%, #ffdf8a90 0 1px, transparent 3px), radial-gradient(circle at 94% 61%, #ffdf8a80 0 1px, transparent 3px); pointer-events: none; content: ''; }
+.entrance-scene-halo { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 30%, #e8d6a442, transparent 70%); opacity: .2; transition: opacity var(--entrance-doors-duration) ease; }
+.entrance-door {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  width: calc(50% + .5px);
+  height: 100%;
+  overflow: hidden;
+  backface-visibility: hidden;
+  background: repeating-linear-gradient(90deg, #44291c, #2e1a12 7%, #5a3421 16%, #382116 24%);
+  box-shadow: inset 0 0 0 4px #160d08, inset 0 0 0 7px #95623a, 0 0 .5rem #140b0680;
+  transition: transform var(--entrance-doors-duration) cubic-bezier(.46, .03, .19, 1);
+}
+.entrance-door::before, .entrance-door::after { position: absolute; z-index: -1; left: 12%; right: 12%; height: 37%; border: 6px ridge #815433; background: #301c13; content: ''; }
+.entrance-door::before { top: 4%; }
+.entrance-door::after { bottom: 4%; }
+.entrance-door img { width: 100%; height: 100%; max-width: none; object-fit: fill; }
+.entrance-door-left { left: 0; transform-origin: left center; }
+.entrance-door-right { right: 0; transform-origin: right center; }
+.entrance-door-right img { transform: scaleX(-1); }
+.entrance-door-shade { position: absolute; inset: 0; background: linear-gradient(90deg, #100a0690, #1b0d0330 65%, transparent); opacity: .1; transition: opacity var(--entrance-doors-duration) ease; pointer-events: none; }
+.entrance-door-right .entrance-door-shade { transform: scaleX(-1); }
+.entrance-frame-art { position: absolute; z-index: 5; inset: 0; width: 100%; height: 100%; max-width: none; pointer-events: none; }
+.entrance-frame-fallback .entrance-aperture { outline: .8rem ridge #6b4429; }
+.entrance-garland { position: absolute; z-index: 6; top: 8%; width: 25%; height: auto; pointer-events: none; filter: drop-shadow(0 4px 3px #130b0870); }
+.entrance-garland-left { left: 0; transform: rotate(-8deg); }
+.entrance-garland-right { right: 0; transform: scaleX(-1) rotate(-8deg); }
+.entrance-side-garland { position: absolute; top: -2rem; width: clamp(8rem, 18vw, 18rem); height: 50%; background: url('assets/welcome-garlands.svg') top center / contain no-repeat; opacity: .55; pointer-events: none; }
+.entrance-side-garland-left { left: -1%; }
+.entrance-side-garland-right { right: -1%; transform: scaleX(-1); }
+.entrance-door-trigger {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  display: block;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: #fff0d9;
+  text-align: center;
+  text-shadow: 0 2px 5px #170b05;
+  transition: opacity 320ms ease, visibility 320ms;
+}
+.entrance-door-trigger:focus-visible { outline-offset: -.7rem; }
+.entrance-greeting { position: absolute; inset: 13% 3% auto; display: grid; gap: .55rem; }
+.entrance-greeting-lead { font-size: clamp(.875rem, 1.4vw, 1rem); letter-spacing: .04em; }
+.entrance-greeting-names { color: #ffe7ba; font: italic clamp(1.9rem, 4.3vw, 3.15rem)/1.1 var(--serif); }
+.entrance-greeting-names em { color: #d9b477; font-size: .8em; }
+.entrance-tap { position: absolute; inset: auto 0 20%; display: grid; justify-items: center; gap: .75rem; font-size: .9375rem; letter-spacing: .12em; }
+.entrance-tap svg { width: 1.7rem; height: 1.7rem; opacity: .8; }
+.entrance-tap-rule { width: 2.5rem; height: 1px; background: #e6c693a6; }
+.wedding-entrance[data-ready='false'] .entrance-tap { font-size: .875rem; letter-spacing: .02em; }
+.entrance-footer { position: absolute; bottom: max(.8rem, env(safe-area-inset-bottom)); left: 1rem; right: 1rem; color: #f2debe; font: italic 1.125rem/1.4 var(--serif); text-align: center; }
+
+.entrance-card {
+  position: relative;
+  z-index: 1;
+  width: 82%;
+  height: 91%;
+  perspective: 1200px;
+  opacity: 1;
+}
+.entrance-card-inside, .entrance-card-cover {
+  position: absolute;
+  inset: 0;
+  border: 1px solid #c6a26a;
+  border-radius: 3px;
+  background: radial-gradient(ellipse at 20% 10%, #fffbf3, transparent 75%), var(--entrance-pink);
+  box-shadow: 0 1rem 2rem #0d1d1680, 0 0 0 3px #cfa96526;
+}
+.entrance-card-inside { display: grid; align-content: center; justify-items: center; gap: 1rem; color: var(--entrance-ink); font: italic 1.6rem var(--serif); }
+.entrance-card-inside svg { width: 3rem; height: 3rem; color: var(--entrance-gold); }
+.entrance-card-cover { transform-origin: left center; backface-visibility: hidden; background: var(--entrance-ivory); }
+.entrance-palace-art { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; pointer-events: none; }
+.entrance-palace-art[hidden] ~ .entrance-monogram { color: var(--entrance-burgundy); }
+.entrance-monogram { position: absolute; z-index: 2; left: 43%; top: 3.35%; display: flex; width: 14%; height: 8.8%; align-items: center; justify-content: center; gap: .04em; color: #f4d997; font: italic clamp(.875rem, 2.4vh, 1.5rem)/1 var(--serif); }
+.entrance-monogram i { font-size: .55em; }
+.entrance-cover-floral { position: absolute; z-index: 2; top: -1%; width: 34%; height: auto; pointer-events: none; filter: drop-shadow(0 3px 2px #172d2340); }
+.entrance-cover-floral-left { left: -2%; transform: rotate(90deg); }
+.entrance-cover-floral-right { right: -2%; transform: scaleX(-1) rotate(90deg); }
+.entrance-cover-bouquet { position: absolute; z-index: 2; bottom: -2.5%; left: 22%; width: 56%; height: auto; pointer-events: none; filter: drop-shadow(0 3px 3px #172d2350); }
+.entrance-card-copy { position: absolute; z-index: 3; inset: 22% 11% 14%; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0; color: var(--entrance-ink); text-align: center; opacity: 0; transform: translateY(.75rem); transition: opacity 600ms ease, transform 600ms cubic-bezier(.2, .65, .3, 1); }
+.entrance-card-lead { flex-shrink: 0; font: italic clamp(1rem, 2.2vh, 1.3rem)/1.25 var(--serif); }
+.entrance-card-celebration { flex-shrink: 0; max-width: 16rem; margin-top: .35rem; color: #69523b; font-size: .875rem; line-height: 1.45; }
+.entrance-card-names { flex-shrink: 0; display: grid; justify-items: center; margin-block: clamp(.6rem, 1.6vh, 1.2rem) .2rem; color: #334b39; font-size: clamp(2.5rem, 6.5vh, 4.5rem); font-style: italic; line-height: .92; letter-spacing: -.04em; text-shadow: 0 1px 0 #fffaf0; }
+.entrance-card-names em { color: var(--entrance-burgundy); }
+.entrance-card-and { display: flex; width: 2.5em; align-items: center; justify-content: center; gap: .25em; margin-block: .14em; color: #a47b3c; font-size: .45em; font-weight: 400; }
+.entrance-card-and::before, .entrance-card-and::after { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, #b8955966); content: ''; }
+.entrance-card-and::after { transform: scaleX(-1); }
+.entrance-card-divider { display: flex; flex-shrink: 0; align-items: center; gap: .5rem; width: 65%; margin-block: clamp(.3rem, 1.2vh, .8rem); color: #aa8141; }
+.entrance-card-divider svg { width: 3.4rem; height: 1.1rem; flex-shrink: 0; }
+.entrance-card-divider::before, .entrance-card-divider::after { height: 1px; flex: 1; background: linear-gradient(90deg, transparent, #bd955780); content: ''; }
+.entrance-card-divider::after { transform: scaleX(-1); }
+.entrance-date-lockup { flex-shrink: 0; display: grid; gap: .2rem; }
+.entrance-date-label { color: #8a6534; font-size: .6875rem; letter-spacing: .2em; text-transform: uppercase; }
+.entrance-card-date { color: #493c2b; font: 600 clamp(1rem, 2.25vh, 1.4rem)/1.3 var(--serif); letter-spacing: .035em; }
+.entrance-card-button { position: relative; display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center; gap: .6rem; min-height: 3rem; margin-top: clamp(.7rem, 2vh, 1.35rem); padding: .7rem clamp(.8rem, 2.8vw, 1.7rem); border: 1px solid #d6ad69; border-radius: .25rem; background: linear-gradient(135deg, #873c43, var(--entrance-burgundy) 65%, #57232e); color: #fff5e7; box-shadow: 0 .3rem .8rem #5b27272b, inset 0 0 0 3px #fff0c80c; font-size: .9375rem; line-height: 1.3; transition: background .2s, box-shadow .2s; }
+.entrance-card-button::before { position: absolute; inset: 3px; border: 1px solid #f5d89635; border-radius: 1px; pointer-events: none; content: ''; }
+.entrance-card-button svg { width: 1.15rem; height: 1.15rem; color: #f3d7a4; }
+.entrance-card-button:hover { background: linear-gradient(135deg, #994750, #652733); box-shadow: 0 .35rem 1rem #5b272740, inset 0 0 0 3px #fff0c818; }
+.entrance-card-button:focus-visible { outline-color: var(--entrance-burgundy); outline-offset: 4px; }
+.entrance-card-note { flex-shrink: 0; margin-top: .65rem; color: #886c4c; font: italic 1rem/1.2 var(--serif); }
+.entrance-lamp { position: absolute; z-index: 4; bottom: 3%; width: 8%; height: 27%; filter: drop-shadow(0 4px 4px #6b43174d); pointer-events: none; }
+.entrance-lamp-left { left: 2%; }
+.entrance-lamp-right { right: 2%; }
+.entrance-lamp span { position: absolute; display: block; background: linear-gradient(90deg, #6f491b, #f0d084 40%, #b17e31 75%, #dbb66d); }
+.entrance-lamp-bowl { top: 23%; width: 100%; height: 13%; border-top: 2px solid #e1bd70; border-radius: 0 0 55% 55%; }
+.entrance-lamp-stem { left: 43%; top: 35%; width: 14%; height: 57%; }
+.entrance-lamp-foot { bottom: 0; left: 0; width: 100%; height: 12%; border-radius: 70% 70% 10% 10%; }
+.entrance-lamp .entrance-flame { left: 41%; top: 6%; width: 18%; height: 17%; border-radius: 70% 15% 55% 40%; background: radial-gradient(ellipse at 50% 75%, #fffce0, #f4c24b 65%, #d77823); box-shadow: 0 0 1.2rem .4rem #ffd15b66; }
+
+.wedding-entrance:not([data-state='closed']) .entrance-door-trigger { opacity: 0; visibility: hidden; pointer-events: none; }
+.wedding-entrance:is([data-state='doorsOpening'], [data-state='invitationVisible'], [data-state='invitationOpening']) .entrance-door-left { transform: rotateY(-72deg); }
+.wedding-entrance:is([data-state='doorsOpening'], [data-state='invitationVisible'], [data-state='invitationOpening']) .entrance-door-right { transform: rotateY(72deg); }
+.wedding-entrance:not([data-state='closed']) .entrance-door-shade { opacity: .9; }
+.wedding-entrance:not([data-state='closed']) .entrance-scene-halo { opacity: 1; }
+.wedding-entrance:is([data-state='invitationVisible'], [data-state='invitationOpening']) .entrance-card-copy { opacity: 1; transform: none; }
+.wedding-entrance[data-state='invitationOpening'] .entrance-card-cover { animation: entrance-card-open var(--entrance-card-duration) cubic-bezier(.3, .05, .22, 1) both; }
+.wedding-entrance[data-state='invitationOpening'] { animation: entrance-depart var(--entrance-card-duration) ease both; }
+.wedding-entrance[data-state='invitationOpening']::backdrop { animation: entrance-depart var(--entrance-card-duration) ease both; }
+@keyframes entrance-card-open { 0% { transform: rotateY(0); opacity: 1; } 75%, 100% { transform: rotateY(-105deg); opacity: 0; } }
+@keyframes entrance-depart { 0%, 25% { opacity: 1; } 100% { opacity: 0; } }
+
+@media (max-width: 35rem) {
+  .entrance-doorway { width: min(112vw, calc((100dvh - 6rem) * .8)); height: min(52rem, calc(100dvh - 6.5rem)); aspect-ratio: auto; margin-top: 0; }
+  .entrance-greeting { inset: 11% 2% auto; gap: .65rem; }
+  .entrance-greeting-names { font-size: clamp(1.9rem, 7.4vw, 2.8rem); }
+  .entrance-greeting-lead { font-size: .875rem; letter-spacing: 0; }
+  .entrance-garland { top: 6%; width: 29%; }
+  .entrance-side-garland { display: none; }
+  .entrance-footer { bottom: max(1rem, env(safe-area-inset-bottom)); font-size: 1rem; }
+  .entrance-card { width: 83%; height: 92%; }
+  .entrance-card-copy { inset: 23% 10% 14%; }
+  .entrance-card-names { font-size: clamp(2rem, 10.3vw, 3.4rem); margin-top: .65rem; }
+  .entrance-card-lead { font-size: 1rem; }
+  .entrance-card-celebration { max-width: 12rem; margin-top: .3rem; }
+  .entrance-card-divider { margin-block: .4rem; }
+  .entrance-card-button { gap: .4rem; margin-top: .75rem; padding-inline: .9rem; }
+  .entrance-card-note { display: none; }
+  .entrance-monogram { font-size: 1rem; }
+}
+/* Short windows and landscape phones keep the invitation readable by allowing
+   its own vertical scroll, while the underlying wedding page stays locked. */
+@media (max-height: 650px) {
+  .entrance-doorway { width: min(96vw, calc((100dvh - 1rem) * .8)); height: calc(100dvh - 1rem); aspect-ratio: auto; margin-top: 0; }
+  .entrance-footer { display: none; }
+  .entrance-greeting { top: 10%; }
+  .entrance-greeting-names { font-size: clamp(1.6rem, 5.5vh, 2.5rem); }
+  .entrance-greeting-lead { font-size: .875rem; }
+  .entrance-card { width: 83%; height: 92%; }
+  .entrance-card-cover { overflow: hidden auto; scrollbar-width: thin; scrollbar-color: #bd9557 #f8e9e3; }
+  .entrance-card-copy { inset: 23% 10% 12%; min-height: 16rem; padding: 0; }
+  .entrance-card-names { font-size: clamp(1.9rem, 6vh, 2.5rem); margin-top: .5rem; }
+  .entrance-card-lead { font-size: 1rem; }
+  .entrance-card-divider { margin-block: .35rem; }
+  .entrance-card-divider svg { height: .85rem; }
+  .entrance-card-button { gap: .35rem; min-height: 2.75rem; margin-top: .6rem; padding: .6rem .75rem; font-size: .875rem; }
+  .entrance-card-note, .entrance-date-label { display: none; }
+  .entrance-monogram { font-size: .875rem; }
+  .entrance-cover-bouquet { bottom: 0; }
+}
+@media (max-height: 650px) and (max-width: 35rem) {
+  .entrance-card-copy { inset: 27% 10% 11%; min-height: 0; }
+  .entrance-card-lead { font-size: .9375rem; }
+  .entrance-card-celebration { line-height: 1.3; margin-top: .25rem; }
+  .entrance-card-names { font-size: clamp(1.8rem, 5.65vh, 2.3rem); }
+  .entrance-card-divider { margin-block: .25rem; }
+  .entrance-card-button { margin-top: .45rem; }
+}
+@media (max-height: 450px) and (min-width: 35.01rem) {
+  .entrance-doorway { width: min(85vw, calc((100dvh - 1rem) * 1.45)); }
+  .entrance-card { width: 83%; }
+  .entrance-card-copy { inset: 25% 10% 12%; min-height: 0; padding: 0; }
+  .entrance-card-names { display: flex; align-items: baseline; gap: .3em; font-size: 2rem; line-height: 1.1; margin: .4rem 0 .35rem; }
+  .entrance-card-and { width: auto; margin: 0; }
+  .entrance-card-and::before, .entrance-card-and::after, .entrance-card-divider { display: none; }
+  .entrance-card-celebration { margin-top: .3rem; }
+  .entrance-card-date { font-size: 1rem; }
+  .entrance-card-button { margin-top: .6rem; }
+  .entrance-cover-floral { top: -1%; width: 23%; }
+  .entrance-cover-bouquet { width: 35%; left: 32.5%; }
+  .entrance-monogram { font-size: .75rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wedding-entrance .entrance-door { transform: none !important; transition: opacity var(--entrance-reduced-duration) ease !important; }
+  .wedding-entrance:not([data-state='closed']) .entrance-door { opacity: 0; pointer-events: none; }
+  .wedding-entrance .entrance-door-trigger, .wedding-entrance .entrance-card-copy, .wedding-entrance .entrance-scene-halo { transform: none; transition: opacity var(--entrance-reduced-duration) ease !important; }
+  .wedding-entrance[data-state='invitationOpening'] .entrance-card-cover { animation: none; }
+  .wedding-entrance[data-state='invitationOpening'], .wedding-entrance[data-state='invitationOpening']::backdrop { animation: entrance-depart var(--entrance-reduced-duration) linear both !important; }
+}

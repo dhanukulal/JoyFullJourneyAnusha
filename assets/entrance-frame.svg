@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000" preserveAspectRatio="none" fill="none">
+  <defs>
+    <linearGradient id="frame" x2="1" y2=".15"><stop stop-color="#21130d"/><stop offset=".18" stop-color="#68452d"/><stop offset=".47" stop-color="#392216"/><stop offset=".7" stop-color="#70492d"/><stop offset="1" stop-color="#20120b"/></linearGradient>
+    <linearGradient id="gold" x2=".6" y2="1"><stop stop-color="#f2d59b"/><stop offset=".4" stop-color="#a77638"/><stop offset=".7" stop-color="#d6af68"/><stop offset="1" stop-color="#67401c"/></linearGradient>
+    <pattern id="carving" width="54" height="54" patternUnits="userSpaceOnUse"><path d="M27 4C11 18 11 36 27 50 43 36 43 18 27 4ZM4 27C18 11 36 11 50 27 36 43 18 43 4 27Z" stroke="#ba8a52" stroke-opacity=".45"/><circle cx="27" cy="27" r="5" fill="#22140d" stroke="#b6854c" stroke-width="1"/></pattern>
+    <g id="rosette"><g fill="none" stroke="url(#gold)" stroke-width="1.6"><path d="M0-24C-12-13-12-4 0 0 12-4 12-13 0-24ZM24 0C13-12 4-12 0 0 4 12 13 12 24 0ZM0 24C12 13 12 4 0 0-12 4-12 13 0 24ZM-24 0C-13 12-4 12 0 0-4-12-13-12-24 0Z"/><circle r="6"/></g></g>
+  </defs>
+  <path d="M28 968V175Q28 100 130 96L235 75Q258 29 332 35L400 6 468 35Q542 29 565 75L670 96Q772 100 772 175V968H720V190H80V968Z" fill="url(#frame)" stroke="#1c110c" stroke-width="5"/>
+  <path d="M43 956V175Q43 115 136 112L245 92Q270 48 337 52L400 25 463 52Q530 48 555 92L664 112Q757 115 757 175V956" stroke="#ba8a52" stroke-width="2"/>
+  <path d="M57 958V180Q57 136 146 130L268 109Q292 72 349 75L400 49 451 75Q508 72 532 109L654 130Q743 136 743 180V958" stroke="#160d08" stroke-width="6"/>
+  <path d="M61 957V185Q61 141 146 137L272 116Q296 79 352 82L400 57 448 82Q504 79 528 116L654 137Q739 141 739 185V957" stroke="#b17c43" stroke-width="2"/>
+  <path d="M80 191V170Q235 168 282 140Q325 166 356 136L400 98 444 136Q475 166 518 140Q565 168 720 170V191Z" fill="url(#frame)" stroke="#a87840" stroke-width="2"/>
+  <path d="M80 193h640" stroke="#130b08" stroke-width="7"/>
+  <path d="M37 205h34v722H37zM729 205h34v722h-34z" fill="url(#carving)"/>
+  <path d="M23 941h62v35H23zM715 941h62v35h-62z" fill="url(#frame)" stroke="#a77943" stroke-width="2"/>
+  <path d="M12 978h776v16H12z" fill="url(#frame)" stroke="#9a713f" stroke-width="2"/>
+  <use href="#rosette" x="400" y="102"/><use href="#rosette" x="184" y="147"/><use href="#rosette" x="616" y="147"/>
+  <g fill="url(#gold)"><circle cx="54" cy="193" r="5"/><circle cx="746" cy="193" r="5"/><circle cx="54" cy="951" r="5"/><circle cx="746" cy="951" r="5"/></g>
+</svg>

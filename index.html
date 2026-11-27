@@ -1,0 +1,487 @@
+﻿<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#fbf4e5">
+    <meta name="description" content="Celebrate Anusha and Rakshith’s wedding on Sunday, 10 January 2027, at 12:10 PM at St. Sebastian Centenary Auditorium, Mangaluru.">
+    <meta property="og:title" content="Anusha &amp; Rakshith | Wedding Invitation">
+    <meta property="og:description" content="10 January 2027 · Bendurwell, Mangaluru · Wedding invitation and schedule">
+    <meta property="og:type" content="website">
+    <title>Anusha &amp; Rakshith | Wedding Invitation</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="assets/cormorant-regular.ttf" as="font" type="font/ttf" crossorigin>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="entrance-cinematic.css">
+    <link rel="preload" href="assets/entrance/door-left.webp" as="image" type="image/webp">
+    <link rel="preload" href="assets/entrance/scene.webp" as="image" type="image/webp">
+    <script src="entrance-cinematic.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="icon-flower" viewBox="0 0 48 48">
+        <path d="M24 20c-4-6-4-12 0-17 4 5 4 11 0 17Zm4 4c6-4 12-4 17 0-5 4-11 4-17 0Zm-4 4c4 6 4 12 0 17-4-5-4-11 0-17Zm-4-4c-6 4-12 4-17 0 5-4 11-4 17 0Zm6-3c1-7 5-11 12-12-1 7-5 11-12 12Zm1 5c7 1 11 5 12 12-7-1-11-5-12-12Zm-5 1c-1 7-5 11-12 12 1-7 5-11 12-12Zm-1-5c-7-1-11-5-12-12 7 1 11 5 12 12Z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+        <circle cx="24" cy="24" r="2" fill="currentColor"/>
+      </symbol>
+      <symbol id="icon-calendar" viewBox="0 0 24 24"><path d="M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm-2 5h18M8 3v4m8-4v4"/></symbol>
+      <symbol id="icon-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+      <symbol id="icon-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></symbol>
+      <symbol id="icon-music" viewBox="0 0 24 24"><path d="M9 17V6l11-3v11M9 10l11-3"/><ellipse cx="6" cy="17.5" rx="3" ry="2.5"/><ellipse cx="17" cy="14.5" rx="3" ry="2.5"/></symbol>
+      <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+      <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+      <symbol id="icon-zoom" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+      <symbol id="icon-heart" viewBox="0 0 24 24"><path d="M20.8 8.6c0 4.6-8.8 9.9-8.8 9.9S3.2 13.2 3.2 8.6a4.6 4.6 0 0 1 8.8-1.8 4.6 4.6 0 0 1 8.8 1.8Z"/></symbol>
+      <symbol id="invitation-sprig" viewBox="0 0 60 85">
+        <path d="M15 80C28 60 26 27 48 5M28 53C19 45 13 32 13 19c12 8 18 19 15 34Zm5-12c7-13 17-17 25-18-4 12-14 17-25 18ZM23 68C12 65 6 55 4 46c11 4 18 11 19 22Zm3-9c9-7 20-7 28-4-8 8-16 10-28 4ZM39 23c-3-9 1-17 8-22 3 9 0 17-8 22Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+    </svg>
+    <dialog class="wedding-entrance" id="wedding-entrance" aria-labelledby="entrance-title" aria-describedby="entrance-status" data-state="closed" data-ready="false">
+      <h2 class="visually-hidden" id="entrance-title">Welcome to Anusha and Rakshith's wedding</h2>
+      <div class="entrance-stage">
+        <div class="entrance-doorway">
+          <div class="entrance-controls">
+            <button class="entrance-close" id="entrance-close-doors" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 21V3h16v18M12 3v18M2 21h20M9 11v3m6-3v3"/></svg>Close Door</button>
+            <button class="entrance-skip" id="entrance-skip" type="button" autofocus aria-label="Skip intro">SKIP</button>
+          </div>
+          <div class="entrance-scene" aria-hidden="true">
+            <img class="entrance-scenery" src="assets/entrance/scene.webp" width="933" height="1400" alt="" fetchpriority="high">
+            <div class="entrance-scene-halo"></div>
+          </div>
+          <img class="entrance-floor" src="assets/entrance/floor.webp" alt="" width="1600" height="533">
+          <div class="entrance-card" id="entrance-card" inert aria-hidden="true">
+            <div class="entrance-card-cover">
+              <svg class="entrance-invitation-border" viewBox="0 0 360 400" preserveAspectRatio="none" fill="none" stroke="currentColor" aria-hidden="true">
+                <path d="M12 390V158Q12 128 43 120Q50 90 86 86Q105 55 139 55Q155 32 180 30Q205 32 221 55Q255 55 274 86Q310 90 317 120Q348 128 348 158V390" stroke-width="1.2"/>
+                <path d="M17 390V160Q17 132 47 125Q55 95 90 91Q110 60 142 60Q157 38 180 36Q203 38 218 60Q250 60 270 91Q305 95 313 125Q343 132 343 160V390" stroke-width=".65"/>
+                <path d="M180 27c-13-5-18-14-13-21 9 2 13 9 13 21Zm0 0c13-5 18-14 13-21-9 2-13 9-13 21Zm0-2c-7-8-7-16 0-23 7 7 7 15 0 23ZM161 18q19 22 38 0" stroke-width="1.8"/>
+              </svg>
+              <div class="entrance-card-copy">
+                <p class="entrance-card-lead"><span data-entrance-lead>You are cordially invited</span><span>to the</span></p>
+                <p class="entrance-card-celebration" data-entrance-celebration>Wedding Celebration</p>
+                <p class="entrance-card-of">of</p>
+                <h3 class="entrance-card-names"><span data-entrance-bride>Anusha</span><span class="entrance-card-and">&amp;</span><em data-entrance-groom>Rakshith</em></h3>
+                <time class="entrance-card-date" datetime="2027-01-10" data-entrance-date>10 January 2027</time>
+              </div>
+              <button class="entrance-card-button" id="entrance-open-card" type="button" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M9 12V6a1.5 1.5 0 0 1 3 0v6-2a1.5 1.5 0 0 1 3 0v2-1a1.5 1.5 0 0 1 3 0v2-1a1.5 1.5 0 0 1 3 0v4c0 4-2 6-6 6h-1c-2 0-4-1-5-3l-4-5c-1-2 1-3 2-2l2 2"/><path d="M5 6a5 5 0 0 1 10-1"/></svg><span data-entrance-open>Tap to Open</span></button>
+            </div>
+          </div>
+          <div class="entrance-aperture" aria-hidden="true">
+            <div class="entrance-door entrance-door-left"><img src="assets/entrance/door-left.webp" alt="" width="467" height="1400" fetchpriority="high"><span class="entrance-door-shade"></span></div>
+            <div class="entrance-door entrance-door-right"><img src="assets/entrance/door-right.webp" alt="" width="467" height="1400" fetchpriority="high"><span class="entrance-door-shade"></span></div>
+          </div>
+          <img class="entrance-frame-art" src="assets/entrance/arch.webp" alt="" width="933" height="1400" fetchpriority="high">
+          <img class="entrance-garland-art" src="assets/entrance/garlands.webp" alt="" width="933" height="1400">
+          <img class="entrance-lamps-art" src="assets/entrance/lamps.webp" alt="" width="1600" height="533">
+          <button class="entrance-door-trigger" id="entrance-open-doors" type="button" aria-label="Open" disabled>
+            <span class="entrance-greeting"><span class="entrance-greeting-lead" data-entrance-welcome>With love, we welcome you</span><span class="entrance-greeting-names"><span data-entrance-bride>Anusha</span> <em>&amp;</em> <span data-entrance-groom>Rakshith</span></span></span>
+            <span class="entrance-tap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M9 12V6a1.5 1.5 0 0 1 3 0v6-2a1.5 1.5 0 0 1 3 0v2-1a1.5 1.5 0 0 1 3 0v2-1a1.5 1.5 0 0 1 3 0v4c0 4-2 6-6 6h-1c-2 0-4-1-5-3l-4-5c-1-2 1-3 2-2l2 2"/><path d="M5 6a5 5 0 0 1 10-1"/></svg><span data-entrance-tap>Open</span></span>
+          </button>
+          <p class="entrance-asset-status" role="status" hidden></p>
+        </div>
+      </div>
+      <p class="visually-hidden" id="entrance-status" role="status" aria-live="polite">Open the wedding doors, or skip the intro.</p>
+    </dialog>
+    <header class="site-header" id="top">
+      <div class="header-inner wrap">
+        <a class="wordmark" href="#top" aria-label="Anusha and Rakshith, home">A<span>&amp;</span>R</a>
+        <button class="icon-button menu-toggle" id="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu" hidden><svg class="icon" aria-hidden="true"><use href="#icon-menu"/></svg></button>
+        <nav class="site-nav" id="site-nav" aria-label="Wedding navigation">
+          <a href="#details">Details</a>
+          <a href="#schedule">Schedule</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#guestbook">Guestbook</a>
+        </nav>
+        <a class="button button-small button-outline header-rsvp" href="#rsvp">RSVP</a>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section class="hero" aria-labelledby="couple-names">
+        <div class="hero-petals" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="hero-floral-corner" aria-hidden="true"></div>
+        <div class="hero-middle-ornament" aria-hidden="true"><img src="assets/welcome-middle-ornament.png" alt="" decoding="async"></div>
+        <div class="hero-inner wrap">
+          <div class="hero-copy">
+            <div class="hero-blessing">
+              <div class="hero-ganesha" aria-hidden="true">
+                <svg viewBox="0 0 64 70" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 21c0-4 3-7 6-8 0-4 2-6 4-8 2 2 4 4 4 8 3 1 6 4 6 8M19 24c5-4 21-4 26 0M24 28c-7-7-13-5-14 1 0 3 2 5 4 6-7 2-8 10-4 14 3 3 8 4 12 2m18-23c7-7 13-5 14 1 0 3-2 5-4 6 7 2 8 10 4 14-3 3-8 4-12 2M23 27c-3 7-3 15 0 21 2 4 2 10 7 15 4 4 12 1 13-4-4 3-9-1-9-5 0-4 3-8 5-12 3-5 3-10 2-15M16 52c-1 5 3 9 8 8m24-8c1 5-3 9-8 8M26 38l2 1m10-1-2 1m-4-14v6"/>
+                  <path d="M14 31c3 1 5 4 5 7m31-7c-3 1-5 4-5 7M22 45c-3 4-4 8-2 11m21-11c3 4 4 8 2 11"/>
+                </svg>
+              </div>
+              <p class="invocation">With the blessings of Lord Ganesha</p>
+            </div>
+            <p class="eyebrow hero-eyebrow">Welcome to our wedding celebration</p>
+            <h1 id="couple-names" tabindex="-1">Anusha <span class="hero-second"><span class="hero-and">&amp;</span> <em>Rakshith</em></span></h1>
+            <div class="hero-facts">
+              <p class="hero-date"><svg class="icon" aria-hidden="true"><use href="#icon-calendar"/></svg><time datetime="2027-01-10">Sunday, 10 January 2027</time></p>
+              <p class="hero-place"><svg class="icon" aria-hidden="true"><use href="#icon-pin"/></svg> Bendurwell, Mangaluru</p>
+            </div>
+            <p class="hero-invitation"><strong>We saved a place for you.</strong> We are delighted to celebrate this beautiful beginning with you. Join us with your family and bless our wedding.</p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#details">Wedding details</a>
+              <button class="button button-text" type="button" data-dialog="invitation-dialog"><svg class="icon" aria-hidden="true"><use href="#icon-mail"/></svg> View invitation</button>
+            </div>
+            <button class="entrance-replay" id="entrance-replay" type="button" hidden>Replay Entrance</button>
+          </div>
+          <figure class="hero-art">
+            <div class="hero-frame">
+              <img src="assets/anusha-rakshith-welcome.webp" width="1122" height="1402" alt="Anusha and Rakshith smiling with their palms together in a namaskara greeting" fetchpriority="high">
+              <svg class="hero-frame-border" viewBox="0 0 500 600" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                  <path id="welcome-portrait-shape" d="M250 12C231 36 212 42 182 47C153 52 132 66 120 84C87 80 60 96 48 124C24 129 12 150 12 179V550Q12 586 48 586H452Q488 586 488 550V179C488 150 476 129 452 124C440 96 413 80 380 84C368 66 347 52 318 47C288 42 269 36 250 12Z"/>
+                  <clipPath id="welcome-portrait-clip" clipPathUnits="objectBoundingBox"><use href="#welcome-portrait-shape" transform="scale(.002 .001666667)"/></clipPath>
+                  <linearGradient id="welcome-frame-gold" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
+                    <stop offset="0" stop-color="#fce3a0"/><stop offset=".25" stop-color="#c98425"/><stop offset=".49" stop-color="#fff2bc"/><stop offset=".72" stop-color="#d59837"/><stop offset="1" stop-color="#fff0ac"/>
+                  </linearGradient>
+                </defs>
+                <use href="#welcome-portrait-shape" fill="none" stroke="#985615" stroke-width="13" vector-effect="non-scaling-stroke"/>
+                <use href="#welcome-portrait-shape" fill="none" stroke="url(#welcome-frame-gold)" stroke-width="9" vector-effect="non-scaling-stroke"/>
+                <use href="#welcome-portrait-shape" fill="none" stroke="#fff0ba" stroke-width="2.5" vector-effect="non-scaling-stroke"/>
+              </svg>
+            </div>
+            <svg class="hero-scrollwork" viewBox="0 0 500 69" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path id="welcome-scroll" d="M245 46c-68-27-93 21-129 11C99 52 80 38 61 39c-19 1-27 21-12 24 11 2 16-12 5-13M122 57C88 54 65 67 38 64 6 61 2 35 18 28c15-6 29 11 16 20-8 5-18-1-15-8M70 48C51 37 35 22 45 8M94 52c5-12 16-13 23-10-4 6-12 10-23 10z"/>
+              <use href="#welcome-scroll" transform="translate(500) scale(-1 1)"/>
+            </svg>
+            <img class="hero-bouquet" src="assets/golden-welcome-bouquet.webp" alt="" decoding="async">
+            <figcaption class="visually-hidden">Welcome portrait based on the couple’s photo</figcaption>
+          </figure>
+        </div>
+        <div class="deepam deepam-left" aria-hidden="true"><span class="deepam-flame"></span><span class="deepam-bowl"></span><span class="deepam-stem"></span><span class="deepam-foot"></span></div>
+        <div class="deepam deepam-right" aria-hidden="true"><span class="deepam-flame"></span><span class="deepam-bowl"></span><span class="deepam-stem"></span><span class="deepam-foot"></span></div>
+        <div class="hero-date-strip"><div><svg class="icon" aria-hidden="true"><use href="#icon-calendar"/></svg><p><span>The wedding</span><time datetime="2027-01-10">Sunday, 10 January 2027</time></p></div><div><svg class="icon" aria-hidden="true"><use href="#icon-pin"/></svg><p><span>The celebration</span>Bendurwell, Mangaluru</p></div><div><p><em>A day of love. A lifetime of togetherness.</em><button class="text-link" type="button" data-dialog="calendar-dialog">Save the date</button></p></div></div>
+      </section>
+
+      <section class="countdown" aria-labelledby="countdown-title">
+        <div class="countdown-inner wrap">
+          <div class="countdown-intro">
+            <svg aria-hidden="true"><use href="#icon-flower"/></svg>
+            <h2 id="countdown-title">Until the ceremony</h2>
+          </div>
+          <div class="countdown-timer" id="countdown-timer" role="timer" aria-label="Time until the wedding ceremony" hidden>
+            <div><span data-count="days">00</span><small>Days</small></div>
+            <div><span data-count="hours">00</span><small>Hours</small></div>
+            <div><span data-count="minutes">00</span><small>Minutes</small></div>
+            <div><span data-count="seconds">00</span><small>Seconds</small></div>
+          </div>
+          <p id="countdown-complete" hidden>The wedding time has arrived!</p>
+          <button class="button button-small button-light" type="button" data-dialog="calendar-dialog"><svg class="icon" aria-hidden="true"><use href="#icon-calendar"/></svg> Add to calendar</button>
+        </div>
+      </section>
+
+      <section class="section details-section wrap" id="details" aria-labelledby="details-title">
+        <div class="section-heading">
+          <svg class="section-flower" aria-hidden="true"><use href="#icon-flower"/></svg>
+          <h2 id="details-title">Wedding details</h2>
+        </div>
+        <div class="detail-grid">
+          <article class="detail-card">
+            <div class="detail-icon"><svg class="icon" aria-hidden="true"><use href="#icon-calendar"/></svg></div>
+            <h3>Date and time</h3>
+            <p class="detail-main">Sunday, 10 January 2027</p>
+            <p>Wedding ceremony at <time id="wedding-start" datetime="2027-01-10T12:10:00+05:30">12:10 PM IST</time></p>
+            <a class="text-link" href="#schedule">See the schedule</a>
+          </article>
+          <article class="detail-card">
+            <div class="detail-icon"><svg class="icon" aria-hidden="true"><use href="#icon-pin"/></svg></div>
+            <h3>Wedding venue</h3>
+            <p class="detail-main" id="venue-name">St. Sebastian Centenary Auditorium</p>
+            <p id="venue-area">Bendurwell, Mangaluru</p>
+            <div class="venue-actions">
+              <button class="text-link" type="button" data-dialog="map-dialog">Preview map</button>
+              <a class="text-link" id="venue-directions" href="https://www.google.com/maps/dir/?api=1&amp;destination=St+Sebastian+Centenary+Auditorium%2C+Bendurwell%2C+Mangaluru" target="_blank" rel="noopener noreferrer">Get directions</a>
+            </div>
+          </article>
+          <article class="detail-card">
+            <div class="detail-icon"><svg class="icon" aria-hidden="true"><use href="#icon-flower"/></svg></div>
+            <h3>Hosts and contact</h3>
+            <p class="detail-main">Mrs. Amita and Mr. Anand Kottari</p>
+            <p>Madoli, Panemangaluru</p>
+            <a class="text-link contact-number" href="tel:+919164909144">91649 09144</a>
+            <a class="text-link contact-number" href="tel:+919448164187">94481 64187</a>
+          </article>
+        </div>
+      </section>
+
+      <section class="section schedule-section" id="schedule" aria-labelledby="schedule-title">
+        <div class="wrap schedule-layout">
+          <div class="section-heading schedule-heading">
+            <p class="eyebrow">Sunday, 10 January 2027</p>
+            <h2 id="schedule-title">Wedding schedule</h2>
+            <p>All times are in Indian Standard Time (IST).</p>
+          </div>
+          <ol class="timeline">
+            <li><time datetime="2027-01-10T08:30:00+05:30">8:30 AM</time><span><strong>Bride’s procession</strong><small>Departs from the bride’s home.</small></span></li>
+            <li><time datetime="2027-01-10T12:10:00+05:30">12:10 PM</time><span><strong>Wedding ceremony</strong><small>St. Sebastian Centenary Auditorium, Bendurwell, Mangaluru.</small></span></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section gallery-section" id="gallery" aria-labelledby="gallery-title">
+        <div class="wrap">
+          <div class="gallery-heading">
+            <div class="section-heading">
+              <h2 id="gallery-title">Wedding gallery</h2>
+            </div>
+            <div id="gallery-filters" class="gallery-filters" role="group" aria-label="Filter gallery images" hidden>
+              <button type="button" data-filter="all" aria-pressed="true">All photos</button>
+            </div>
+          </div>
+          <div class="gallery-grid gallery-photo-grid" id="gallery-grid">
+            <a class="gallery-item" href="assets/gallery/1001917477.jpg%20(1).jpeg" data-category="photos" data-caption="Anusha &amp; Rakshith ? Photo 1">
+              <img src="assets/gallery/1001917477.jpg%20(1).jpeg" loading="lazy" decoding="async" alt="Anusha and Rakshith ? gallery photo 1">
+              <span class="gallery-caption">Anusha &amp; Rakshith ? Photo 1 <svg class="icon" aria-hidden="true"><use href="#icon-zoom"/></svg></span>
+            </a>
+            <a class="gallery-item" href="assets/gallery/1001917488.jpg%20(2).jpeg" data-category="photos" data-caption="Anusha &amp; Rakshith ? Photo 2">
+              <img src="assets/gallery/1001917488.jpg%20(2).jpeg" loading="lazy" decoding="async" alt="Anusha and Rakshith ? gallery photo 2">
+              <span class="gallery-caption">Anusha &amp; Rakshith ? Photo 2 <svg class="icon" aria-hidden="true"><use href="#icon-zoom"/></svg></span>
+            </a>
+            <a class="gallery-item" href="assets/gallery/1001917510.jpg%20(1).jpeg" data-category="photos" data-caption="Anusha &amp; Rakshith ? Photo 3">
+              <img src="assets/gallery/1001917510.jpg%20(1).jpeg" loading="lazy" decoding="async" alt="Anusha and Rakshith ? gallery photo 3">
+              <span class="gallery-caption">Anusha &amp; Rakshith ? Photo 3 <svg class="icon" aria-hidden="true"><use href="#icon-zoom"/></svg></span>
+            </a>
+            <a class="gallery-item" href="assets/gallery/1001917511.jpg%20(1).jpeg" data-category="photos" data-caption="Anusha &amp; Rakshith ? Photo 4">
+              <img src="assets/gallery/1001917511.jpg%20(1).jpeg" loading="lazy" decoding="async" alt="Anusha and Rakshith ? gallery photo 4">
+              <span class="gallery-caption">Anusha &amp; Rakshith ? Photo 4 <svg class="icon" aria-hidden="true"><use href="#icon-zoom"/></svg></span>
+            </a>
+            <a class="gallery-item" href="assets/gallery/1001917519.jpg%20(1).jpeg" data-category="photos" data-caption="Anusha &amp; Rakshith ? Photo 5">
+              <img src="assets/gallery/1001917519.jpg%20(1).jpeg" loading="lazy" decoding="async" alt="Anusha and Rakshith ? gallery photo 5">
+              <span class="gallery-caption">Anusha &amp; Rakshith ? Photo 5 <svg class="icon" aria-hidden="true"><use href="#icon-zoom"/></svg></span>
+            </a>
+            <a class="gallery-item" href="assets/gallery/1001917522.jpg%20(1).jpeg" data-category="photos" data-caption="Anusha &amp; Rakshith ? Photo 6">
+              <img src="assets/gallery/1001917522.jpg%20(1).jpeg" loading="lazy" decoding="async" alt="Anusha and Rakshith ? gallery photo 6">
+              <span class="gallery-caption">Anusha &amp; Rakshith ? Photo 6 <svg class="icon" aria-hidden="true"><use href="#icon-zoom"/></svg></span>
+            </a>
+            <a class="gallery-item" href="assets/gallery/D-2.JPG%20(1).jpeg" data-category="photos" data-caption="Anusha &amp; Rakshith ? Photo 7">
+              <img src="assets/gallery/D-2.JPG%20(1).jpeg" loading="lazy" decoding="async" alt="Anusha and Rakshith ? gallery photo 7">
+              <span class="gallery-caption">Anusha &amp; Rakshith ? Photo 7 <svg class="icon" aria-hidden="true"><use href="#icon-zoom"/></svg></span>
+            </a>
+            <a class="gallery-item" href="assets/gallery/D-5.JPG%20(1).jpeg" data-category="photos" data-caption="Anusha &amp; Rakshith ? Photo 8">
+              <img src="assets/gallery/D-5.JPG%20(1).jpeg" loading="lazy" decoding="async" alt="Anusha and Rakshith ? gallery photo 8">
+              <span class="gallery-caption">Anusha &amp; Rakshith ? Photo 8 <svg class="icon" aria-hidden="true"><use href="#icon-zoom"/></svg></span>
+            </a>
+            <a class="gallery-item" href="assets/gallery/D-6.JPG%20(1).jpeg" data-category="photos" data-caption="Anusha &amp; Rakshith ? Photo 9">
+              <img src="assets/gallery/D-6.JPG%20(1).jpeg" loading="lazy" decoding="async" alt="Anusha and Rakshith ? gallery photo 9">
+              <span class="gallery-caption">Anusha &amp; Rakshith ? Photo 9 <svg class="icon" aria-hidden="true"><use href="#icon-zoom"/></svg></span>
+            </a>
+            <a class="gallery-item" href="assets/gallery/D-7.JPG%20(1).jpeg" data-category="photos" data-caption="Anusha &amp; Rakshith ? Photo 10">
+              <img src="assets/gallery/D-7.JPG%20(1).jpeg" loading="lazy" decoding="async" alt="Anusha and Rakshith ? gallery photo 10">
+              <span class="gallery-caption">Anusha &amp; Rakshith ? Photo 10 <svg class="icon" aria-hidden="true"><use href="#icon-zoom"/></svg></span>
+            </a>
+            <a class="gallery-item" href="assets/gallery/D-8.JPG%20(1).jpeg" data-category="photos" data-caption="Anusha &amp; Rakshith ? Photo 11">
+              <img src="assets/gallery/D-8.JPG%20(1).jpeg" loading="lazy" decoding="async" alt="Anusha and Rakshith ? gallery photo 11">
+              <span class="gallery-caption">Anusha &amp; Rakshith ? Photo 11 <svg class="icon" aria-hidden="true"><use href="#icon-zoom"/></svg></span>
+            </a>
+            <a class="gallery-item" href="assets/gallery/D-10.JPG%20(1).jpeg" data-category="photos" data-caption="Anusha &amp; Rakshith ? Photo 12">
+              <img src="assets/gallery/D-10.JPG%20(1).jpeg" loading="lazy" decoding="async" alt="Anusha and Rakshith ? gallery photo 12">
+              <span class="gallery-caption">Anusha &amp; Rakshith ? Photo 12 <svg class="icon" aria-hidden="true"><use href="#icon-zoom"/></svg></span>
+            </a>
+            <a class="gallery-item" href="assets/gallery/D-14.JPG%20(1).jpeg" data-category="photos" data-caption="Anusha &amp; Rakshith ? Photo 13">
+              <img src="assets/gallery/D-14.JPG%20(1).jpeg" loading="lazy" decoding="async" alt="Anusha and Rakshith ? gallery photo 13">
+              <span class="gallery-caption">Anusha &amp; Rakshith ? Photo 13 <svg class="icon" aria-hidden="true"><use href="#icon-zoom"/></svg></span>
+            </a>
+            <a class="gallery-item" href="assets/gallery/D-15.JPG%20(1).jpeg" data-category="photos" data-caption="Anusha &amp; Rakshith ? Photo 14">
+              <img src="assets/gallery/D-15.JPG%20(1).jpeg" loading="lazy" decoding="async" alt="Anusha and Rakshith ? gallery photo 14">
+              <span class="gallery-caption">Anusha &amp; Rakshith ? Photo 14 <svg class="icon" aria-hidden="true"><use href="#icon-zoom"/></svg></span>
+            </a>
+          </div>
+          <p class="gallery-note">A few moments from our journey together.</p>
+          <a class="button button-small button-light card-download" href="assets/kannada-invitation-card.jpg" download="anusha-rakshith-invitation-kannada.jpg" target="_blank" rel="noopener">Download the original card (Kannada)</a>
+        </div>
+      </section>
+
+      <section class="section rsvp-section" id="rsvp" aria-labelledby="rsvp-title">
+        <div class="wrap rsvp-layout">
+          <div class="section-heading rsvp-heading">
+            <p class="eyebrow">Anusha &amp; Rakshith</p>
+            <h2 id="rsvp-title">Will you join us?</h2>
+            <p>Prepare your reply, then share it with the family.</p>
+          </div>
+          <div class="form-card">
+            <form id="rsvp-form" aria-describedby="rsvp-note">
+              <div class="field"><label for="rsvp-name">Your name</label><input id="rsvp-name" autocomplete="name" maxlength="80" required></div>
+              <fieldset class="attendance-field">
+                <legend>Will you attend?</legend>
+                <div class="choice-row">
+                  <label><input type="radio" name="attendance" value="yes" required> Yes, I’ll attend</label>
+                  <label><input type="radio" name="attendance" value="no" required> I’m unable to attend</label>
+                </div>
+              </fieldset>
+              <div id="party-details" class="field" hidden>
+                <label for="rsvp-count">Total guests, including you</label>
+                <input id="rsvp-count" type="number" min="1" step="1" value="1" required disabled>
+              </div>
+              <div class="field">
+                <label for="rsvp-note-input">A note for the family <span>(optional)</span></label>
+                <textarea id="rsvp-note-input" rows="3" maxlength="400"></textarea>
+              </div>
+              <button class="button button-primary" type="submit">Prepare my reply</button>
+              <p class="form-note" id="rsvp-note">Your reply is saved on this device. Send it to the family using your preferred messaging app.</p>
+            </form>
+            <div class="rsvp-reply" id="rsvp-reply" hidden>
+              <h3>Your reply is ready</h3>
+              <p id="rsvp-summary"></p>
+              <div class="reply-actions">
+                <button class="button button-small button-primary" type="button" id="share-rsvp">Copy reply</button>
+                <button class="button button-small button-outline" type="button" id="edit-rsvp">Edit reply</button>
+              </div>
+              <label for="rsvp-copy-fallback" id="rsvp-copy-label" hidden>Copy this reply to send it to the family</label>
+              <textarea id="rsvp-copy-fallback" rows="5" readonly hidden></textarea>
+            </div>
+            <p id="rsvp-status" class="form-status" role="status"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section guestbook-section wrap" id="guestbook" aria-labelledby="guestbook-title">
+        <div class="section-heading">
+          <svg class="section-flower" aria-hidden="true"><use href="#icon-flower"/></svg>
+          <h2 id="guestbook-title">Guestbook</h2>
+        </div>
+        <div class="guestbook-layout">
+          <form class="form-card" id="guestbook-form" aria-describedby="guestbook-note">
+            <div class="field"><label for="guest-name">Your name</label><input id="guest-name" autocomplete="name" required maxlength="80"></div>
+            <div class="field"><label for="guest-message">Your wish for the couple</label><textarea id="guest-message" rows="4" required maxlength="500"></textarea></div>
+            <div class="guestbook-actions">
+              <button class="button button-primary" type="submit">Save my wish</button>
+              <button class="button button-text" type="button" id="wish-prompt" aria-controls="wish-prompt-text">Give me an idea</button>
+            </div>
+            <p class="wish-prompt" id="wish-prompt-text" aria-live="polite" hidden></p>
+            <p class="form-note" id="guestbook-note">Wishes are saved in this browser. Copy your wish to share it with the couple.</p>
+            <p id="wish-status" class="form-status" role="status"></p>
+          </form>
+          <div class="guestbook-notes" aria-labelledby="saved-wishes-title">
+            <div class="saved-wishes-heading"><svg class="icon" aria-hidden="true"><use href="#icon-heart"/></svg><h3 id="saved-wishes-title">Saved wishes</h3></div>
+            <p id="wishes-empty">Your wishes will appear here.</p>
+            <ul id="wishes-container" class="wishes-list"></ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <svg aria-hidden="true"><use href="#icon-flower"/></svg>
+        <p class="footer-names">Anusha <em>&amp; Rakshith</em></p>
+        <p>10 January 2027 · Mangaluru</p>
+        <button class="button button-small button-light keepsake-trigger" type="button" id="keepsake-trigger" data-dialog="keepsake-dialog" hidden>Save a keepsake</button>
+        <a href="#top">Back to top</a>
+      </div>
+    </footer>
+
+    <dialog class="dialog envelope-dialog" id="invitation-dialog" aria-labelledby="envelope-title" aria-describedby="invitation-date">
+      <div class="invitation-atmosphere" aria-hidden="true">
+        <div class="invitation-garden"></div>
+        <div class="invitation-foliage invitation-foliage-left"></div>
+        <div class="invitation-foliage invitation-foliage-right"></div>
+        <div class="invitation-petals">
+          <span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <div class="invitation-fireflies">
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+      <div class="invitation-viewport" id="invitation-viewport">
+        <div class="invitation-card">
+          <div class="invitation-decoration" aria-hidden="true">
+            <svg class="invitation-arch" viewBox="0 0 420 340" preserveAspectRatio="none">
+              <path d="M12 337V136C12 100 34 77 66 75C80 54 108 43 138 43C151 21 194 23 210 5C226 23 269 21 282 43C312 43 340 54 354 75C386 77 408 100 408 136V337"/>
+            </svg>
+            <img class="invitation-floral invitation-floral-top" src="assets/invitation-lilies.webp" alt="">
+            <img class="invitation-floral invitation-floral-left" src="assets/invitation-lilies.webp" alt="">
+            <img class="invitation-floral invitation-floral-right" src="assets/invitation-lilies.webp" alt="">
+          </div>
+          <button class="icon-button dialog-close" type="button" data-close aria-label="Close invitation"><svg class="icon" aria-hidden="true"><use href="#icon-close"/></svg></button>
+          <div class="envelope" aria-hidden="true">
+            <img class="envelope-bouquet" src="assets/invitation-lilies.webp" alt="">
+            <div class="envelope-back"></div>
+            <div class="envelope-liner">
+              <svg><use href="#icon-flower"/></svg>
+              <span>Anusha &amp; Rakshith</span>
+              <small>10 January 2027</small>
+            </div>
+            <div class="envelope-front">
+              <svg class="envelope-engraving engraving-left"><use href="#invitation-sprig"/></svg>
+              <svg class="envelope-engraving engraving-right"><use href="#invitation-sprig"/></svg>
+            </div>
+            <div class="envelope-flap"></div>
+            <div class="envelope-ribbon"><span></span><span></span></div>
+            <div class="envelope-seal"><span>A&amp;R</span></div>
+            <div class="envelope-glints"></div>
+          </div>
+          <p class="eyebrow invitation-label">Wedding invitation</p>
+          <div class="invitation-flourish" aria-hidden="true"><svg class="icon"><use href="#icon-heart"/></svg></div>
+          <h2 id="envelope-title">Anusha <span>&amp;</span> <em>Rakshith</em></h2>
+          <p class="invitation-details" id="invitation-date">
+            <span><svg class="icon" aria-hidden="true"><use href="#icon-calendar"/></svg><time datetime="2027-01-10">10 January 2027</time></span>
+            <span><svg class="icon" aria-hidden="true"><use href="#icon-pin"/></svg>Bendurwell, Mangaluru</span>
+          </p>
+          <button class="button invitation-open" id="reveal-invitation" type="button" autofocus>
+            <span id="invitation-open-label">Open invitation</span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>
+          </button>
+          <p class="visually-hidden" id="invitation-opening-status" role="status"></p>
+          <button class="button music-toggle" id="music-floating-btn" type="button" aria-pressed="false">
+            <span class="invitation-music-icon" aria-hidden="true"></span>
+            <span id="music-tooltip">Play music</span>
+            <svg class="invitation-sound-wave" viewBox="0 0 72 20" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><path d="M2 8v4m4-5v6m4-9v12m4-10v8m4-6v4m4-9v14m4-16v18m4-11v4m4-8v12m4-9v6m4-13v20m4-16v12m4-8v4m4-9v14m4-11v8m4-7v6m4-10v14m4-9v4"/></svg>
+          </button>
+          <p class="form-status" id="music-status" role="status"></p>
+          <svg class="invitation-rings" viewBox="0 0 165 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 34C26 38 43 32 61 25M8 29c5-3 11-2 16 5M20 39c4-6 10-8 16-7M34 30c0-6 7-9 12-9M160 34c-19 4-36-2-55-9m52 4c-5-3-11-2-16 5m4 5c-4-6-10-8-16-7m2-2c-1-6-7-9-12-9"/>
+            <circle cx="73" cy="26" r="14" stroke-width="1.5"/><circle cx="91" cy="24" r="14" stroke-width="1.5"/>
+            <path d="m90 9-3-5 5-3 5 3-5 5m-5-5h10"/>
+          </svg>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog class="dialog calendar-dialog" id="calendar-dialog" aria-labelledby="calendar-title">
+      <button class="icon-button dialog-close" type="button" data-close aria-label="Close calendar options"><svg class="icon" aria-hidden="true"><use href="#icon-close"/></svg></button>
+      <h2 id="calendar-title">Save the date</h2>
+      <p>Sunday, 10 January 2027 · 12:10 PM IST</p>
+      <div class="calendar-options">
+        <a class="button button-outline" id="link-gcal" target="_blank" rel="noopener noreferrer">Google Calendar</a>
+        <button class="button button-outline" id="btn-download-ics" type="button">Apple Calendar or Outlook (.ics)</button>
+        <a class="button button-outline" id="link-yahoo-cal" target="_blank" rel="noopener noreferrer">Yahoo Calendar</a>
+      </div>
+    </dialog>
+
+    <dialog class="dialog map-dialog" id="map-dialog" aria-labelledby="map-title">
+      <button class="icon-button dialog-close" type="button" data-close aria-label="Close venue map"><svg class="icon" aria-hidden="true"><use href="#icon-close"/></svg></button>
+      <h2 id="map-title">Wedding venue map</h2>
+      <iframe id="venue-map" title="Map of St. Sebastian Centenary Auditorium" data-src="https://maps.google.com/maps?q=St%20Sebastian%20Centenary%20Auditorium%2C%20Bendurwell%2C%20Mangaluru&amp;output=embed&amp;hl=en" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <a class="button button-outline" href="https://www.google.com/maps/dir/?api=1&amp;destination=St+Sebastian+Centenary+Auditorium%2C+Bendurwell%2C+Mangaluru" target="_blank" rel="noopener noreferrer">Get directions</a>
+    </dialog>
+
+    <dialog class="dialog keepsake-dialog" id="keepsake-dialog" aria-labelledby="keepsake-title">
+      <button class="icon-button dialog-close" type="button" data-close aria-label="Close wedding keepsake"><svg class="icon" aria-hidden="true"><use href="#icon-close"/></svg></button>
+      <h2 id="keepsake-title">A wedding keepsake</h2>
+      <canvas id="keepsake-art" width="1080" height="1920" role="img" aria-label="Wedding keepsake preview" hidden></canvas>
+      <button class="button button-primary" type="button" id="download-keepsake" disabled>Download PNG</button>
+      <p class="form-status" id="keepsake-status" role="status"></p>
+    </dialog>
+
+    <dialog class="dialog gallery-dialog" id="gallery-dialog" aria-labelledby="viewer-title">
+      <h2 id="viewer-title" class="visually-hidden">Gallery viewer</h2>
+      <button class="icon-button dialog-close" type="button" data-close aria-label="Close gallery viewer"><svg class="icon" aria-hidden="true"><use href="#icon-close"/></svg></button>
+      <figure class="viewer-figure">
+        <img id="viewer-image" alt="">
+        <figcaption id="viewer-caption" aria-live="polite"></figcaption>
+      </figure>
+      <div class="viewer-controls">
+        <button class="button button-small button-light" type="button" id="viewer-prev">Previous</button>
+        <span id="viewer-count"></span>
+        <button class="button button-small button-light" type="button" id="viewer-next">Next</button>
+      </div>
+    </dialog>
+
+    <audio id="wedding-audio-track" preload="none" loop></audio>
+    <button class="button button-primary button-small quick-pause" type="button" id="quick-pause" hidden><svg class="icon" aria-hidden="true"><use href="#icon-music"/></svg> Pause music</button>
+  </body>
+</html>

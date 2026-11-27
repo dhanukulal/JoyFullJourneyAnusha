@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 400" fill="none">
+  <defs><linearGradient id="brass"><stop stop-color="#9b5810"/><stop offset=".3" stop-color="#efb838"/><stop offset=".48" stop-color="#fff0a0"/><stop offset=".64" stop-color="#d58c13"/><stop offset="1" stop-color="#8d4d07"/></linearGradient><radialGradient id="fire"><stop stop-color="#fff"/><stop offset=".55" stop-color="#fff0ac"/><stop offset="1" stop-color="#ffb92a"/></radialGradient></defs>
+  <g stroke="#cc9342" stroke-width="1" opacity=".58" stroke-linejoin="round">
+    <path d="M8 144h216M30 138h166M48 132h131M57 126h114M65 88h101l-50-27Zm-9 0 60-37 60 37ZM70 80h92M80 72h68M96 63h36M116 51V40m-5 4h10M67 93v32m12-32v32m73-32v32m12-32v32M91 125v-20q23-30 46 0v20M61 94h111M55 130h123M40 137v-28m-4 7 4-12 4 12M193 137V62m-1 13c-22-17-27-7-29-2 12-7 20-3 29 2Zm1-2c-18-32-29-20-30-14 12-9 19 0 30 14Zm0-2c8-30 26-29 30-20-15-6-23 10-30 20Zm0 1c21-24 35-17 35-8-17-6-26 1-35 8Zm-1 0c-2-31-16-33-20-26 14 0 18 14 20 26ZM29 130V80m0 8C6 72 9 66 16 68l13 20Zm0 0c11-23 24-21 26-13-13-4-21 6-26 13Zm0-3c2-25-10-29-14-24 10 1 14 12 14 24Z"/>
+  </g>
+  <g fill="url(#brass)" stroke="#a66b18" stroke-width=".8">
+    <path d="M91 179c-12-9-2-17 0-28 2 11 12 19 0 28Zm-3-2h6l4 28-7 17-7-17Z"/>
+    <path d="M49 211Q91 229 133 211L125 222Q91 239 57 222Z"/><ellipse cx="91" cy="211" rx="43" ry="4"/>
+    <path d="M86 229h10l-2 24 8 10-9 10 5 35-7 16-7-16 5-35-9-10 8-10Z"/>
+    <ellipse cx="91" cy="262" rx="15" ry="4"/><ellipse cx="91" cy="310" rx="12" ry="4"/>
+    <path d="M86 321h10l5 22 17 10H64l17-10Z"/><ellipse cx="91" cy="355" rx="33" ry="7"/>
+    <path d="M160 299h39l-5 13c28 34 15 51-15 51s-43-17-15-51Z"/><ellipse cx="179" cy="300" rx="22" ry="5"/><path d="M156 332q23 11 46 0m-49 6q26 12 52 0" fill="none"/>
+  </g>
+  <g fill="url(#fire)"><path d="M53 208q-8-9 1-23 5 16-1 23Zm19 3q-8-9 1-23 5 16-1 23Zm39 0q-8-9 1-23 5 16-1 23Zm19-3q-8-9 1-23 5 16-1 23Z"/></g>
+  <path d="M178 300q-21-22-30-25 5 25 30 25Zm3 0q19-26 37-31-8 27-37 31Zm-3-1q-3-33 7-50 6 30-7 50Zm-1 0q-25-8-38-6 21 15 38 6Z" fill="#507624"/>
+  <path d="M174 294q-23-17 4-47 24 30 5 47Z" fill="#ab6b26" stroke="#ce9c56"/><path d="m178 251-5 37m7-35 3 36m-7-31-7 24" stroke="#d4a566"/>
+  <g fill="#ae2e1c"><ellipse cx="38" cy="352" rx="9" ry="4" transform="rotate(-20 38 352)"/><ellipse cx="214" cy="359" rx="9" ry="4" transform="rotate(25 214 359)"/></g>
+</svg>

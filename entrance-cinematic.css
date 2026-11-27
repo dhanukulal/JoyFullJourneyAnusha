@@ -1,0 +1,114 @@
+@font-face { font-family: 'Great Vibes'; src: url('assets/great-vibes-regular.ttf') format('truetype'); font-display: swap; }
+/* Artwork is photographic; CSS provides only composition, lighting and motion. */
+.wedding-entrance {
+  --entrance-peach: #f2c4b1; --entrance-ink: #66382a; --entrance-gold: #a97538; --entrance-burgundy: #730e2c;
+  --entrance-doors-duration: 2500ms; --entrance-card-duration: 1100ms; --entrance-reduced-duration: 180ms;
+  --entrance-script: 'Great Vibes', 'Cormorant Garamond', Georgia, serif;
+  position: fixed; inset: 0; width: 100%; max-width: none; height: 100vh; height: 100dvh; max-height: none;
+  margin: 0; padding: 0; border: 0; overflow: hidden; color: var(--entrance-ink); background: #332016; overscroll-behavior: contain;
+}
+.wedding-entrance::backdrop { background: #332016; }
+html.entrance-active { overflow: hidden; }
+.wedding-entrance :focus-visible { outline: 2px solid #ffefbf; outline-offset: 4px; }
+.entrance-stage { position: relative; isolation: isolate; display: grid; place-items: center; width: 100%; height: 100%; overflow: hidden; background: linear-gradient(#291910a1, #1b120dd9), url('assets/entrance/scene.webp') center / cover; }
+.entrance-doorway { position: relative; width: min(100%, 69dvh); height: 100%; isolation: isolate; box-shadow: 0 0 5rem #0e0808c9; }
+.entrance-scene { position: absolute; inset: 0 2% 5%; overflow: hidden; background: var(--entrance-peach); }
+.entrance-scenery { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: fill; }
+.entrance-scene-halo { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 40%, #fff4d545, transparent 68%); opacity: 0; transition: opacity var(--entrance-doors-duration) ease; }
+.entrance-floor { position: absolute; z-index: 1; bottom: 0; left: 0; width: 100%; height: 10%; object-fit: cover; object-position: center bottom; }
+.entrance-aperture { position: absolute; z-index: 4; inset: 6.5% 6.8% 7%; perspective: 2400px; pointer-events: none; }
+.entrance-door { position: absolute; top: 0; width: calc(50% + .5px); height: 100%; transform-style: preserve-3d; transition: transform var(--entrance-doors-duration) cubic-bezier(.44, .03, .18, 1); filter: drop-shadow(0 5px 8px #1d090ab3); }
+.entrance-door img { position: absolute; left: -2.8%; top: -.65%; width: 105.6%; height: 101.3%; max-width: none; object-fit: fill; backface-visibility: hidden; }
+.entrance-door-left { left: 0; transform-origin: left center; }
+.entrance-door-right { right: 0; transform-origin: right center; }
+.entrance-door::after { position: absolute; top: 0; right: -6px; width: 12px; height: 100%; background: #4e2615 url('assets/entrance/door-left.webp') right center / auto 100%; transform: rotateY(90deg); content: ''; }
+.entrance-door-right::after { right: auto; left: -6px; }
+.entrance-door-shade { position: absolute; inset: 0; background: linear-gradient(90deg, #210b0980, transparent 85%); opacity: .08; pointer-events: none; transition: opacity var(--entrance-doors-duration) ease; }
+.entrance-door-right .entrance-door-shade { transform: scaleX(-1); }
+.entrance-frame-art { position: absolute; z-index: 6; inset: 0 0 5%; width: 100%; height: 95%; max-width: none; pointer-events: none; }
+.entrance-garland-art { position: absolute; z-index: 7; top: -1%; left: 0; width: 100%; height: 72%; max-width: none; pointer-events: none; }
+.entrance-lamps-art { position: absolute; z-index: 8; bottom: 4%; left: 7%; width: 86%; height: 22%; max-width: none; object-fit: fill; pointer-events: none; }
+.entrance-controls { position: absolute; z-index: 12; top: max(.9rem, env(safe-area-inset-top)); left: max(.7rem, env(safe-area-inset-left)); right: max(.7rem, env(safe-area-inset-right)); display: flex; align-items: center; justify-content: space-between; pointer-events: none; }
+.entrance-skip, .entrance-close { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-height: 2.75rem; padding: .5rem 1rem; border: 1px solid #bf9457; border-radius: 2rem; background: #fff0dbed; color: #58352a; font: 400 .875rem/1.2 var(--sans); box-shadow: 0 2px 7px #391a1433; pointer-events: auto; }
+.entrance-skip { margin-left: auto; letter-spacing: .14em; }
+.entrance-close svg { width: 1rem; height: 1rem; }
+.entrance-skip:hover, .entrance-close:hover { background: #fff8e9; }
+.entrance-close:disabled { opacity: .7; }
+.entrance-door-trigger { position: absolute; z-index: 9; inset: 25% 14% 18%; display: flex; flex-direction: column; align-items: center; justify-content: space-between; border: 0; padding: 0; background: transparent; color: #fff3d6; text-align: center; text-shadow: 0 2px 6px #210900; transition: opacity 250ms ease; }
+.entrance-greeting { display: grid; gap: .8rem; }
+.entrance-greeting-lead { font: 400 clamp(1rem, 2.1dvh, 1.3rem)/1.4 var(--serif); }
+.entrance-greeting-names { font: 400 clamp(2rem, 4.8dvh, 3.3rem)/1.3 var(--entrance-script); }
+.entrance-greeting-names em { color: #f7ce8b; font-size: .8em; }
+.entrance-tap, .entrance-card-button { display: inline-flex; flex: none; align-items: center; justify-content: center; gap: .65rem; min-height: 3rem; padding: .65rem 1.55rem; border: 1px solid #ba6c61; border-radius: 3rem; background: var(--entrance-burgundy); color: #fff0d8; font: 600 clamp(1rem, 2.2dvh, 1.3rem)/1.3 var(--serif); box-shadow: 0 5px 14px #68221c38; text-shadow: none; }
+.entrance-tap svg, .entrance-card-button svg { width: 1.3rem; height: 1.3rem; flex: none; }
+.entrance-door-trigger:disabled .entrance-tap { opacity: .65; }
+.entrance-card { position: absolute; z-index: 3; inset: 0; }
+.entrance-card-cover { position: absolute; inset: 0; background: transparent; }
+.entrance-invitation-border { position: absolute; top: 24%; left: 17%; width: 66%; height: 42%; color: var(--entrance-gold); pointer-events: none; opacity: .85; }
+.entrance-card-copy { position: absolute; top: 36%; left: 19%; right: 19%; height: 29%; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--entrance-ink); text-align: center; opacity: 0; transform: translateY(.7rem); transition: opacity 700ms ease, transform 700ms cubic-bezier(.2, .65, .3, 1); }
+.entrance-card-lead { font: 400 clamp(.875rem, 1.9dvh, 1.2rem)/1.3 var(--serif); letter-spacing: .035em; }
+.entrance-card-lead span { display: block; }
+.entrance-card-celebration { margin-top: .2rem; font: 400 clamp(1.5rem, 4.1dvh, 2.8rem)/1.25 var(--entrance-script); white-space: nowrap; }
+.entrance-card-of { display: flex; align-items: center; gap: .65rem; width: 85%; margin: .15rem 0 .35rem; font: 400 clamp(.875rem, 1.8dvh, 1.1rem)/1 var(--serif); }
+.entrance-card-of::before, .entrance-card-of::after { height: 1px; flex: 1; background: linear-gradient(90deg, transparent, #8c572a); content: ''; }
+.entrance-card-of::after { transform: scaleX(-1); }
+.entrance-card-names { display: grid; justify-items: center; font: 400 clamp(2rem, 4.7dvh, 3.25rem)/1.1 var(--entrance-script); }
+.entrance-card-names em { color: inherit; font-style: normal; }
+.entrance-card-and { margin-block: .02em; font: italic .6em/1.05 var(--serif); }
+.entrance-card-date { margin-top: .55rem; font: 400 clamp(.875rem, 1.7dvh, 1.05rem)/1.3 var(--serif); }
+.entrance-card-button { position: absolute; bottom: max(14%, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); white-space: nowrap; opacity: 0; transition: opacity .6s; }
+.entrance-card-button:hover { background: #8b173b; }
+.entrance-card-button:focus-visible { outline-color: #743822; }
+.entrance-replay { display: block; margin: 1rem auto 0; border: 0; background: transparent; color: var(--rust); font: 400 .875rem/1.5 var(--sans); text-decoration: underline; text-underline-offset: .25em; padding: .5rem; }
+.entrance-asset-status { position: absolute; z-index: 13; top: 13%; left: 18%; right: 18%; color: #5e352b; font: 1rem/1.4 var(--sans); text-align: center; }
+.wedding-entrance:is([data-state='opening'], [data-state='opened'], [data-state='invitationOpening']) .entrance-door-left { transform: rotateY(-73deg); }
+.wedding-entrance:is([data-state='opening'], [data-state='opened'], [data-state='invitationOpening']) .entrance-door-right { transform: rotateY(73deg); }
+.wedding-entrance:is([data-state='opening'], [data-state='opened'], [data-state='invitationOpening']) .entrance-door-shade { opacity: .7; }
+.wedding-entrance:is([data-state='opening'], [data-state='opened'], [data-state='invitationOpening']) .entrance-scene-halo { opacity: 1; }
+.wedding-entrance:not([data-state='closed']) .entrance-door-trigger { opacity: 0; pointer-events: none; }
+.wedding-entrance:is([data-state='opened'], [data-state='invitationOpening']) .entrance-card-copy { opacity: 1; transform: none; }
+.wedding-entrance:is([data-state='opened'], [data-state='invitationOpening']) .entrance-card-button { opacity: 1; }
+.wedding-entrance[data-state='opened'] .entrance-card-button { animation: entrance-breathe 3s ease-in-out infinite; }
+.wedding-entrance[data-state='invitationOpening'], .wedding-entrance[data-state='invitationOpening']::backdrop { animation: entrance-depart var(--entrance-card-duration) ease both; }
+.wedding-entrance[data-state='invitationOpening'] .entrance-doorway { animation: entrance-forward var(--entrance-card-duration) ease both; }
+.wedding-entrance[data-artwork='unavailable'] .entrance-aperture { display: none; }
+.wedding-entrance[data-artwork='unavailable'] .entrance-door-trigger { background: #3e1c0f99; border-radius: .5rem; padding: 1rem; }
+@keyframes entrance-depart { 0%, 15% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes entrance-forward { to { transform: scale(1.06); } }
+@keyframes entrance-breathe { 50% { box-shadow: 0 0 1.2rem #a524424d, 0 5px 14px #68221c38; } }
+@media (max-width: 35rem) {
+  .entrance-doorway { width: 100%; }
+  .entrance-card-celebration { font-size: clamp(1.5rem, 7.4vw, 2.25rem); }
+  .entrance-card-names { font-size: clamp(2rem, 9.5vw, 3rem); }
+  .entrance-greeting-names { font-size: clamp(2rem, 9vw, 3rem); }
+  .entrance-controls { top: max(.7rem, env(safe-area-inset-top)); }
+  .entrance-close, .entrance-skip { padding: .5rem .75rem; font-size: .8125rem; }
+}
+@media (max-height: 650px) and (max-width: 35rem) {
+  .entrance-card-copy { top: 34%; height: 33%; }
+  .entrance-card-lead { font-size: .875rem; }
+  .entrance-card-celebration { font-size: 1.7rem; }
+  .entrance-card-names { font-size: 2rem; }
+  .entrance-card-date { margin-top: .3rem; }
+  .entrance-card-button { min-height: 2.75rem; padding-block: .55rem; }
+}
+@media (max-height: 450px) and (min-width: 35.01rem) {
+  .entrance-doorway { width: min(100%, 125dvh); }
+  .entrance-card-copy { top: 32%; height: 37%; }
+  .entrance-card-lead { font-size: .875rem; }
+  .entrance-card-lead span { display: inline; }
+  .entrance-card-celebration { font-size: 1.6rem; }
+  .entrance-card-of { margin-block: .1rem; }
+  .entrance-card-names { display: flex; align-items: baseline; gap: .3em; font-size: 1.9rem; }
+  .entrance-card-date { font-size: .875rem; margin-top: .25rem; }
+  .entrance-card-button { bottom: 12%; min-height: 2.75rem; padding: .45rem 1rem; }
+  .entrance-invitation-border { top: 23%; height: 47%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wedding-entrance .entrance-door { transform: none !important; transition: opacity var(--entrance-reduced-duration) ease !important; }
+  .wedding-entrance:is([data-state='opening'], [data-state='opened'], [data-state='invitationOpening']) .entrance-door { opacity: 0; }
+  .wedding-entrance .entrance-card-copy { transform: none; transition: opacity var(--entrance-reduced-duration) ease !important; }
+  .wedding-entrance .entrance-card-button { animation: none !important; }
+  .wedding-entrance[data-state='invitationOpening'] .entrance-doorway { animation: none; }
+  .wedding-entrance[data-state='invitationOpening'], .wedding-entrance[data-state='invitationOpening']::backdrop { animation: entrance-depart var(--entrance-reduced-duration) linear both !important; }
+}

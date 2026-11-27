@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 330" fill="none">
+  <defs>
+    <linearGradient id="gold"><stop stop-color="#8e510c"/><stop offset=".32" stop-color="#f5cd67"/><stop offset=".5" stop-color="#fff0a6"/><stop offset=".72" stop-color="#c28419"/><stop offset="1" stop-color="#995c0c"/></linearGradient>
+    <radialGradient id="jasmine"><stop stop-color="#fffef3"/><stop offset=".7" stop-color="#fff6d9"/><stop offset="1" stop-color="#d6bd80"/></radialGradient>
+    <g id="flower"><ellipse rx="5" ry="8" fill="url(#jasmine)"/><ellipse rx="8" ry="4.5" fill="url(#jasmine)"/><circle r="2" fill="#e2c46e"/></g>
+    <g id="strand"><path d="M0 0v174" stroke="#b48a34"/><use href="#flower" y="7"/><use href="#flower" x="3" y="20"/><use href="#flower" x="-2" y="33"/><use href="#flower" x="2" y="46"/><use href="#flower" x="-1" y="59"/><use href="#flower" x="3" y="72"/><use href="#flower" x="-2" y="85"/><use href="#flower" x="1" y="98"/><use href="#flower" x="-2" y="111"/><use href="#flower" x="2" y="124"/><use href="#flower" x="-1" y="137"/><use href="#flower" x="2" y="150"/><g fill="#ad2b1b"><circle cx="-4" cy="164" r="5"/><circle cx="4" cy="165" r="5"/><circle cy="171" r="5"/></g></g>
+    <g id="bell"><path d="M0 0v12m0 0c-9 0-9 13 0 13s9-13 0-13Zm0 25v11" stroke="url(#gold)" stroke-width="4"/><path d="M-11 52Q-11 40 0 40T11 52L16 76Q19 83 26 86Q0 98-26 86Q-19 83-16 76Z" fill="url(#gold)" stroke="#a76712" stroke-width="1.4"/><ellipse cy="87" rx="26" ry="5" fill="#8d510d"/><ellipse cy="85" rx="26" ry="3" fill="url(#gold)"/><path d="M0 88v7" stroke="#b67a1b" stroke-width="5" stroke-linecap="round"/></g>
+  </defs>
+  <path d="M42-15C63 8 91 19 109 39 68 48 44 24 42-15Z" fill="#677331"/><path d="M120-6C160-3 182 17 191 45 148 44 126 26 120-6Z" fill="#465a20"/><path d="M191 45 137 7M109 39 54 0" stroke="#9a9f54"/>
+  <use href="#strand" x="43" y="-12"/><use href="#strand" x="64" y="-43"/><use href="#strand" x="111" y="-76"/>
+  <path d="M91 0v199M160 0v131" stroke="url(#gold)" stroke-width="4" stroke-dasharray="8 4"/>
+  <use href="#bell" x="91" y="192"/><use href="#bell" x="160" y="124"/>
+</svg>
