@@ -2,7 +2,7 @@
 /* Artwork is photographic; CSS provides only composition, lighting and motion. */
 .wedding-entrance {
   --entrance-peach: #f2c4b1; --entrance-ink: #66382a; --entrance-gold: #a97538; --entrance-burgundy: #730e2c;
-  --entrance-doors-duration: 2500ms; --entrance-card-duration: 1100ms; --entrance-reduced-duration: 180ms;
+  --entrance-doors-duration: 3600ms; --entrance-card-duration: 1100ms; --entrance-reduced-duration: 180ms;
   --entrance-script: 'Great Vibes', 'Cormorant Garamond', Georgia, serif;
   position: fixed; inset: 0; width: 100%; max-width: none; height: 100vh; height: 100dvh; max-height: none;
   margin: 0; padding: 0; border: 0; overflow: hidden; color: var(--entrance-ink); background: #332016; overscroll-behavior: contain;
@@ -44,19 +44,28 @@ html.entrance-active { overflow: hidden; }
 .entrance-door-trigger:disabled .entrance-tap { opacity: .65; }
 .entrance-card { position: absolute; z-index: 3; inset: 0; }
 .entrance-card-cover { position: absolute; inset: 0; background: transparent; }
-.entrance-invitation-border { position: absolute; top: 24%; left: 17%; width: 66%; height: 42%; color: var(--entrance-gold); pointer-events: none; opacity: .85; }
-.entrance-card-copy { position: absolute; top: 36%; left: 19%; right: 19%; height: 29%; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--entrance-ink); text-align: center; opacity: 0; transform: translateY(.7rem); transition: opacity 700ms ease, transform 700ms cubic-bezier(.2, .65, .3, 1); }
-.entrance-card-lead { font: 400 clamp(.875rem, 1.9dvh, 1.2rem)/1.3 var(--serif); letter-spacing: .035em; }
+.entrance-invitation-border { position: absolute; top: 24%; left: 17%; width: 66%; height: 42%; color: var(--entrance-gold); pointer-events: none; opacity: 0; transform: scale(.93); transition: opacity 1400ms cubic-bezier(.16, 1, .3, 1), transform 1400ms cubic-bezier(.16, 1, .3, 1); }
+.entrance-card-copy { position: absolute; top: 36%; left: 19%; right: 19%; height: 29%; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--entrance-ink); text-align: center; }
+.entrance-card-lead,
+.entrance-card-celebration,
+.entrance-card-of,
+.entrance-card-names,
+.entrance-card-date {
+  opacity: 0;
+  transform: translateY(1.1rem);
+  transition: opacity 1300ms cubic-bezier(.16, 1, .3, 1), transform 1300ms cubic-bezier(.16, 1, .3, 1);
+}
+.entrance-card-lead { font: 400 clamp(.875rem, 1.9dvh, 1.2rem)/1.3 var(--serif); letter-spacing: .035em; transition-delay: 350ms; }
 .entrance-card-lead span { display: block; }
-.entrance-card-celebration { margin-top: .2rem; font: 400 clamp(1.5rem, 4.1dvh, 2.8rem)/1.25 var(--entrance-script); white-space: nowrap; }
-.entrance-card-of { display: flex; align-items: center; gap: .65rem; width: 85%; margin: .15rem 0 .35rem; font: 400 clamp(.875rem, 1.8dvh, 1.1rem)/1 var(--serif); }
+.entrance-card-celebration { margin-top: .2rem; font: 400 clamp(1.5rem, 4.1dvh, 2.8rem)/1.25 var(--entrance-script); white-space: nowrap; transition-delay: 850ms; }
+.entrance-card-of { display: flex; align-items: center; gap: .65rem; width: 85%; margin: .15rem 0 .35rem; font: 400 clamp(.875rem, 1.8dvh, 1.1rem)/1 var(--serif); transition-delay: 1350ms; }
 .entrance-card-of::before, .entrance-card-of::after { height: 1px; flex: 1; background: linear-gradient(90deg, transparent, #8c572a); content: ''; }
 .entrance-card-of::after { transform: scaleX(-1); }
-.entrance-card-names { display: grid; justify-items: center; font: 400 clamp(2rem, 4.7dvh, 3.25rem)/1.1 var(--entrance-script); }
+.entrance-card-names { display: grid; justify-items: center; font: 400 clamp(2rem, 4.7dvh, 3.25rem)/1.1 var(--entrance-script); transition-delay: 1850ms; }
 .entrance-card-names em { color: inherit; font-style: normal; }
 .entrance-card-and { margin-block: .02em; font: italic .6em/1.05 var(--serif); }
-.entrance-card-date { margin-top: .55rem; font: 400 clamp(.875rem, 1.7dvh, 1.05rem)/1.3 var(--serif); }
-.entrance-card-button { position: absolute; bottom: max(14%, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); white-space: nowrap; opacity: 0; transition: opacity .6s; }
+.entrance-card-date { margin-top: .55rem; font: 400 clamp(.875rem, 1.7dvh, 1.05rem)/1.3 var(--serif); transition-delay: 2350ms; }
+.entrance-card-button { position: absolute; bottom: max(14%, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%) translateY(1rem); white-space: nowrap; opacity: 0; transition: opacity 1200ms cubic-bezier(.16, 1, .3, 1) 2800ms, transform 1200ms cubic-bezier(.16, 1, .3, 1) 2800ms, background-color .2s; }
 .entrance-card-button:hover { background: #8b173b; }
 .entrance-card-button:focus-visible { outline-color: #743822; }
 .entrance-replay { display: block; margin: 1rem auto 0; border: 0; background: transparent; color: var(--rust); font: 400 .875rem/1.5 var(--sans); text-decoration: underline; text-underline-offset: .25em; padding: .5rem; }
@@ -66,8 +75,19 @@ html.entrance-active { overflow: hidden; }
 .wedding-entrance:is([data-state='opening'], [data-state='opened'], [data-state='invitationOpening']) .entrance-door-shade { opacity: .7; }
 .wedding-entrance:is([data-state='opening'], [data-state='opened'], [data-state='invitationOpening']) .entrance-scene-halo { opacity: 1; }
 .wedding-entrance:not([data-state='closed']) .entrance-door-trigger { opacity: 0; pointer-events: none; }
-.wedding-entrance:is([data-state='opened'], [data-state='invitationOpening']) .entrance-card-copy { opacity: 1; transform: none; }
-.wedding-entrance:is([data-state='opened'], [data-state='invitationOpening']) .entrance-card-button { opacity: 1; }
+.wedding-entrance:is([data-state='opened'], [data-state='invitationOpening']) .entrance-invitation-border { opacity: .85; transform: scale(1); }
+.wedding-entrance:is([data-state='opened'], [data-state='invitationOpening']) .entrance-card-lead,
+.wedding-entrance:is([data-state='opened'], [data-state='invitationOpening']) .entrance-card-celebration,
+.wedding-entrance:is([data-state='opened'], [data-state='invitationOpening']) .entrance-card-of,
+.wedding-entrance:is([data-state='opened'], [data-state='invitationOpening']) .entrance-card-names,
+.wedding-entrance:is([data-state='opened'], [data-state='invitationOpening']) .entrance-card-date {
+  opacity: 1;
+  transform: translateY(0);
+}
+.wedding-entrance:is([data-state='opened'], [data-state='invitationOpening']) .entrance-card-button {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
 .wedding-entrance[data-state='opened'] .entrance-card-button { animation: entrance-breathe 3s ease-in-out infinite; }
 .wedding-entrance[data-state='invitationOpening'], .wedding-entrance[data-state='invitationOpening']::backdrop { animation: entrance-depart var(--entrance-card-duration) ease both; }
 .wedding-entrance[data-state='invitationOpening'] .entrance-doorway { animation: entrance-forward var(--entrance-card-duration) ease both; }
@@ -107,7 +127,17 @@ html.entrance-active { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .wedding-entrance .entrance-door { transform: none !important; transition: opacity var(--entrance-reduced-duration) ease !important; }
   .wedding-entrance:is([data-state='opening'], [data-state='opened'], [data-state='invitationOpening']) .entrance-door { opacity: 0; }
-  .wedding-entrance .entrance-card-copy { transform: none; transition: opacity var(--entrance-reduced-duration) ease !important; }
+  .wedding-entrance .entrance-invitation-border,
+  .wedding-entrance .entrance-card-lead,
+  .wedding-entrance .entrance-card-celebration,
+  .wedding-entrance .entrance-card-of,
+  .wedding-entrance .entrance-card-names,
+  .wedding-entrance .entrance-card-date,
+  .wedding-entrance .entrance-card-button {
+    transform: none !important;
+    transition: opacity var(--entrance-reduced-duration) ease !important;
+    transition-delay: 0ms !important;
+  }
   .wedding-entrance .entrance-card-button { animation: none !important; }
   .wedding-entrance[data-state='invitationOpening'] .entrance-doorway { animation: none; }
   .wedding-entrance[data-state='invitationOpening'], .wedding-entrance[data-state='invitationOpening']::backdrop { animation: entrance-depart var(--entrance-reduced-duration) linear both !important; }

@@ -3,8 +3,8 @@
   // Names/date come from the existing page. Other wording and timings live here.
   const entranceConfig = {
     welcome: 'With love, we welcome you', invitationLead: 'You are cordially invited',
-    celebration: 'Wedding Celebration', tapLabel: 'Open', openLabel: 'Tap to Open',
-    doorsMs: 2500, invitationMs: 1100, reducedMs: 180, assetWaitMs: 6000
+    celebration: 'Wedding Celebration', tapLabel: 'Open', openLabel: 'View Invitation',
+    doorsMs: 3600, invitationMs: 1100, reducedMs: 180, assetWaitMs: 6000
   };
   let entrance = document.getElementById('wedding-entrance');
   const template = entrance?.cloneNode(true);

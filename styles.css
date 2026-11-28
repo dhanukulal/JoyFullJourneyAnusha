@@ -1,4 +1,4 @@
-﻿@font-face {
+@font-face {
   font-family: 'Cormorant Garamond';
   src: url('assets/cormorant-regular.ttf') format('truetype');
   font-weight: 400;
@@ -232,26 +232,300 @@ em { color: var(--rust); }
 .section-heading h2 { margin-top: .5rem; font-size: clamp(2.55rem, 4.5vw, 4rem); letter-spacing: -.03em; }
 .section-flower { width: 2rem; height: 2rem; margin: 0 auto .8rem; color: var(--rust); }
 .section-heading h2 + p { margin-top: .9rem; color: var(--muted); }
-.details-section > .section-heading, .guestbook-section > .section-heading { text-align: center; }
-.detail-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
-.detail-card { display: flex; flex-direction: column; align-items: flex-start; padding: clamp(1.35rem, 3vw, 2rem); border: 1px solid var(--line); border-top: 3px double #c19b71; border-radius: 3px; background: var(--white); }
-.detail-icon { display: grid; width: 2.5rem; aspect-ratio: 1; place-items: center; border-radius: 50%; background: var(--cream); color: var(--rust); }
-.detail-icon .icon { width: 1.3rem; height: 1.3rem; }
-.detail-card h3 { margin: .7rem 0 .4rem; font-size: clamp(1.65rem, 2.45vw, 2rem); }
-.detail-card p { color: var(--muted); }
-.detail-card .detail-main { color: var(--ink); font-weight: 600; }
-.detail-card .text-link { display: inline-flex; min-height: 2.75rem; align-items: center; margin-top: auto; padding-top: .4rem; }
-.detail-card .contact-number { margin-top: 0; padding-top: 0; }
-.venue-actions { display: flex; flex-wrap: wrap; gap: 0 .8rem; margin-top: auto; }
+/* Wedding details section - Elegant Triptych Directory (Non-Card) */
+.details-section {
+  position: relative;
+  background: var(--paper);
+  padding-block: clamp(2rem, 4vw, 3.2rem);
+}
+.details-heading {
+  text-align: center;
+  margin-bottom: clamp(1.4rem, 2.8vw, 2.2rem);
+}
+.details-triptych {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  border-top: 1px solid #e5d7c3;
+  border-bottom: 1px solid #e5d7c3;
+  padding-block: clamp(1.4rem, 2.5vw, 2rem);
+}
+.detail-block {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding-inline: clamp(1rem, 2vw, 1.8rem);
+}
+.details-sep {
+  width: 1px;
+  background: linear-gradient(180deg, transparent, #caa368 20%, #caa368 80%, transparent);
+}
+.detail-badge-icon {
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50%;
+  background: var(--cream);
+  border: 1px solid #d4be9f;
+  color: var(--rust);
+  margin-bottom: .75rem;
+}
+.detail-badge-icon .icon {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+.detail-label {
+  display: block;
+  font-size: .74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .09em;
+  color: var(--rust);
+  margin-bottom: .25rem;
+}
+.detail-block .detail-main {
+  font-family: var(--serif);
+  font-size: clamp(1.35rem, 1.9vw, 1.65rem);
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.2;
+  margin: 0 0 .35rem;
+}
+.detail-sub {
+  color: var(--muted);
+  font-size: .9rem;
+  line-height: 1.4;
+  margin: 0 0 1rem;
+}
+.detail-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  margin-top: auto;
+  color: var(--rust);
+  font-weight: 600;
+  font-size: .88rem;
+  text-decoration: none;
+}
+.detail-link:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.venue-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-top: auto;
+}
+.venue-btn {
+  flex: 1 1 calc(50% - .25rem);
+  min-width: 6.2rem;
+  min-height: 2.3rem;
+  padding: .35rem .65rem;
+  font-size: .82rem;
+  gap: .35rem;
+}
+.contact-pill-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+  margin-top: auto;
+}
+.contact-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .35rem .75rem;
+  border-radius: 4px;
+  background: var(--cream);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-size: .84rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all .2s ease;
+}
+.contact-pill:hover {
+  background: var(--maroon);
+  border-color: var(--maroon);
+  color: var(--white);
+}
+.contact-pill .icon {
+  width: .9rem;
+  height: .9rem;
+  color: var(--rust);
+  transition: color .2s ease;
+}
+.contact-pill:hover .icon {
+  color: var(--white);
+}
 
-.schedule-section { background: var(--cream); }
-.schedule-layout { display: grid; grid-template-columns: .86fr 1fr; gap: clamp(1.8rem, 8vw, 7rem); align-items: start; }
-.schedule-heading { margin: 0; }
-.timeline { position: relative; margin: 0; padding: 0; list-style: none; }
-.timeline li { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); align-items: baseline; gap: .85rem; padding: 1rem 0 1rem 1.15rem; border-bottom: 1px solid var(--line); border-left: 1px solid #c3ae96; }
-.timeline li::before { position: absolute; left: -.22rem; width: .4rem; height: .4rem; margin-top: .64rem; border-radius: 50%; background: var(--rust); content: ''; }
-.timeline time { color: var(--rust); font-size: .875rem; font-weight: 600; font-variant-numeric: tabular-nums; }
-.timeline small { display: block; color: var(--muted); font-size: .9rem; }
+/* Wedding schedule section - Authentic Indian Lagnapatrika */
+.schedule-section {
+  position: relative;
+  background: var(--cream);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding-block: clamp(1.6rem, 2.8vw, 2.4rem);
+}
+.schedule-wrap {
+  max-width: 46rem;
+}
+.patrika-scroll {
+  position: relative;
+  text-align: center;
+  padding: clamp(1.2rem, 2.5vw, 1.8rem) clamp(1.4rem, 3.5vw, 2.5rem);
+  background: #fffdf9;
+  border-top: 2px solid #caa368;
+  border-bottom: 2px solid #caa368;
+  box-shadow: 0 4px 20px rgba(45, 34, 18, 0.04);
+}
+.patrika-top-filigree {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .8rem;
+  margin-bottom: .4rem;
+}
+.filigree-line {
+  flex: 1;
+  max-width: 6rem;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #caa368, transparent);
+}
+.patrika-mandala {
+  width: 1.8rem;
+  height: 1.8rem;
+  color: var(--rust);
+}
+.patrika-eyebrow {
+  font-size: .78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  color: var(--rust);
+  margin-bottom: .2rem;
+}
+.patrika-title {
+  font-family: var(--serif);
+  font-size: clamp(2.1rem, 3.8vw, 2.85rem);
+  color: var(--ink);
+  line-height: 1.1;
+  margin: 0;
+  letter-spacing: -.02em;
+}
+.patrika-lead {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--muted);
+  margin: .25rem 0 1.25rem;
+}
+
+/* Patrika Event Rows */
+.patrika-events {
+  display: flex;
+  flex-direction: column;
+  margin-inline: auto;
+  max-width: 38rem;
+}
+.patrika-row {
+  display: grid;
+  grid-template-columns: 7.2rem 2.8rem 1fr;
+  align-items: center;
+  padding-block: .65rem;
+}
+.patrika-time {
+  text-align: right;
+}
+.patrika-time time {
+  display: block;
+  font-family: var(--serif);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+.patrika-time small {
+  display: inline-block;
+  font-size: .72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--muted);
+}
+.patrika-time small.tag-muhurtham {
+  color: #7b420a;
+  background: #faeac3;
+  padding: .1rem .4rem;
+  border-radius: 4px;
+}
+.patrika-point {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.point-symbol {
+  color: #caa368;
+  font-size: .95rem;
+  line-height: 1;
+}
+.point-symbol.point-gold {
+  color: #b57a28;
+  font-size: 1.15rem;
+}
+.patrika-desc {
+  text-align: left;
+}
+.patrika-desc h3 {
+  font-family: var(--serif);
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.2;
+  margin: 0 0 .15rem;
+}
+.patrika-row-highlight .patrika-desc h3 {
+  color: #632e05;
+}
+.patrika-desc p {
+  color: var(--muted);
+  font-size: .88rem;
+  line-height: 1.35;
+  margin: 0;
+}
+.patrika-mid-line {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #e2cca5 20%, #e2cca5 80%, transparent);
+  margin-block: .35rem;
+}
+
+.patrika-footer {
+  display: flex;
+  justify-content: center;
+  margin-top: 1.25rem;
+}
+.patrika-cal-btn {
+  border-color: #caa368;
+  color: var(--ink);
+  background: #fbf6ec;
+  padding: .4rem 1.1rem;
+  font-size: .86rem;
+  min-height: 2.35rem;
+}
+.patrika-cal-btn:hover {
+  background: var(--maroon);
+  border-color: var(--maroon);
+  color: var(--white);
+}
+.schedule-cal-btn:hover {
+  background: var(--maroon);
+  border-color: var(--maroon);
+  color: var(--white);
+}
 
 .gallery-section { background: var(--deep); color: var(--white); }
 .gallery-heading { display: flex; justify-content: space-between; align-items: end; gap: 1.3rem; margin-bottom: 1.65rem; }
@@ -849,9 +1123,17 @@ em { color: var(--rust); }
   .countdown-inner { flex-direction: column; justify-content: center; gap: .9rem; padding-block: 1.25rem; }
   .countdown-intro svg { display: block; width: 1.8rem; height: 1.8rem; }
   .countdown-timer { width: min(100%, 21rem); }
-  .detail-grid, .schedule-layout, .rsvp-layout, .guestbook-layout { grid-template-columns: 1fr; }
+  .details-triptych { flex-direction: column; gap: 1.5rem; }
+  .details-sep { width: 100%; height: 1px; background: linear-gradient(90deg, transparent, #caa368 20%, #caa368 80%, transparent); }
+  .detail-block { padding-inline: 0; }
+  .rsvp-layout, .guestbook-layout { grid-template-columns: 1fr; }
   .rsvp-heading { margin: 0; }
-  .detail-card { padding: 1.25rem; }
+  .venue-actions { flex-direction: column; }
+  .venue-btn { width: 100%; min-width: auto; }
+  .patrika-scroll { padding: 1.2rem .85rem; }
+  .patrika-row { grid-template-columns: 5.6rem 1.8rem 1fr; }
+  .patrika-time time { font-size: 1.15rem; }
+  .patrika-desc h3 { font-size: 1.2rem; }
   .gallery-heading { align-items: start; flex-direction: column; }
   .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: clamp(8rem, 33vw, 12rem); gap: .55rem; }
   .gallery-welcome-image { grid-column: 1 / -1; }
@@ -862,7 +1144,6 @@ em { color: var(--rust); }
 @media (max-width: 25rem) {
   .hero-actions { column-gap: .65rem; }
   .gallery-caption .icon { display: none; }
-  .timeline li { grid-template-columns: 6.2rem minmax(0, 1fr); gap: .5rem; }
 }
 
 @media (max-width: 19rem) {
