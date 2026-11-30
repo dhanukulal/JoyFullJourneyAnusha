@@ -1,4 +1,4 @@
-﻿(() => {
+(() => {
   'use strict';
 
   const byId = (id) => document.getElementById(id);
@@ -95,7 +95,7 @@
         if (event.target !== dialog) return;
         const bounds = surface.getBoundingClientRect();
         if (event.clientX < bounds.left || event.clientX > bounds.right ||
-            event.clientY < bounds.top || event.clientY > bounds.bottom) {
+          event.clientY < bounds.top || event.clientY > bounds.bottom) {
           dialog.close();
         }
       });
@@ -117,7 +117,7 @@
       }
 
       const values = [Math.floor(seconds / 86400), Math.floor(seconds / 3600) % 24,
-        Math.floor(seconds / 60) % 60, seconds % 60];
+      Math.floor(seconds / 60) % 60, seconds % 60];
       displays.forEach((display, index) => {
         const value = String(values[index]).padStart(2, '0');
         if (display.textContent !== value) display.textContent = value;
@@ -290,67 +290,257 @@
   }
 
   function initGallery() {
-    const grid = byId('gallery-grid');
-    const items = [...grid.querySelectorAll('.gallery-item')];
-    const filters = byId('gallery-filters');
-    const dialog = byId('gallery-dialog');
-    const image = byId('viewer-image');
-    const previous = byId('viewer-prev');
-    const next = byId('viewer-next');
-    let visible = items;
-    let current = 0;
-    let swipeStart = null;
+    const stage = byId('coverflow-stage');
+    const track = byId('coverflow-track');
+    const cards = track ? [...track.querySelectorAll('.coverflow-card')] : [];
+    const prevBtn = byId('coverflow-prev');
+    const nextBtn = byId('coverflow-next');
+    const counter = byId('coverflow-counter');
+    const title = byId('coverflow-title');
+    const dots = byId('coverflow-dots') ? [...byId('coverflow-dots').querySelectorAll('.coverflow-dot')] : [];
 
-    const filterButtons = [...filters.querySelectorAll('[data-filter]')];
-    filters.hidden = filterButtons.length < 2;
-    filterButtons.forEach((button) => {
-      button.addEventListener('click', () => {
-        const filter = button.dataset.filter;
-        filterButtons.forEach((option) => option.setAttribute('aria-pressed', String(option === button)));
-        items.forEach((item) => { item.hidden = filter !== 'all' && item.dataset.category !== filter; });
-        visible = items.filter((item) => !item.hidden);
-        grid.dataset.active = filter;
-      });
+    const dialog = byId('gallery-dialog');
+    const viewerImage = byId('viewer-image');
+    const viewerCaption = byId('viewer-caption');
+    const viewerCount = byId('viewer-count');
+    const viewerPrev = byId('viewer-prev');
+    const viewerNext = byId('viewer-next');
+
+    if (!cards.length) return;
+
+    let currentIndex = 0;
+    const total = cards.length;
+    let autoplayTimer = null;
+    let isAutoplaying = true;
+    const AUTO_INTERVAL = 3800; // ms
+
+    // Extract photo list for Lightbox Dialog
+    const photos = cards.map((card, i) => {
+      const img = card.querySelector('img');
+      return {
+        index: i,
+        src: img.src,
+        alt: img.alt || '',
+        caption: card.dataset.caption || ''
+      };
     });
 
-    function showPhoto(index) {
-      current = (index + visible.length) % visible.length;
-      const photo = visible[current];
-      image.src = photo.href;
-      image.alt = photo.querySelector('img').alt;
-      byId('viewer-caption').textContent = photo.dataset.caption;
-      byId('viewer-count').textContent = `${current + 1} / ${visible.length}`;
-      previous.disabled = next.disabled = visible.length <= 1;
+    // Assign 3D Coverflow rotation positions matching template
+    function updateCoverflow(newIndex, restartAutoplay = true) {
+      currentIndex = (newIndex + total) % total;
+
+      cards.forEach((card, i) => {
+        // Calculate wrapped shortest distance from current index
+        let diff = (i - currentIndex) % total;
+        if (diff > total / 2) diff -= total;
+        if (diff < -total / 2) diff += total;
+
+        // Clear previous position classes
+        card.classList.remove('pos-center', 'pos-left-1', 'pos-right-1', 'pos-left-2', 'pos-right-2', 'pos-hidden');
+
+        if (diff === 0) {
+          card.classList.add('pos-center');
+          card.setAttribute('aria-hidden', 'false');
+        } else if (diff === -1) {
+          card.classList.add('pos-left-1');
+          card.setAttribute('aria-hidden', 'false');
+        } else if (diff === 1) {
+          card.classList.add('pos-right-1');
+          card.setAttribute('aria-hidden', 'false');
+        } else if (diff === -2) {
+          card.classList.add('pos-left-2');
+          card.setAttribute('aria-hidden', 'false');
+        } else if (diff === 2) {
+          card.classList.add('pos-right-2');
+          card.setAttribute('aria-hidden', 'false');
+        } else {
+          card.classList.add('pos-hidden');
+          card.setAttribute('aria-hidden', 'true');
+        }
+      });
+
+      // Update Pagination Dots
+      dots.forEach((dot, idx) => {
+        const isActive = idx === currentIndex;
+        dot.classList.toggle('active', isActive);
+        dot.setAttribute('aria-selected', String(isActive));
+      });
+
+      // Update Active Caption & Counter
+      if (counter) {
+        counter.textContent = `${String(currentIndex + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+      }
+      if (title && photos[currentIndex]) {
+        const cleanTitle = photos[currentIndex].caption.replace(/^Anusha & Rakshith · /i, '');
+        title.textContent = cleanTitle || photos[currentIndex].caption;
+      }
+
+      if (restartAutoplay && isAutoplaying) {
+        resetAutoplay();
+      }
     }
 
-    items.forEach((item) => {
-      item.addEventListener('click', (event) => {
-        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-        event.preventDefault();
-        showPhoto(visible.indexOf(item));
-        dialog.showModal();
+    // Autoplay Timer
+    function resetAutoplay() {
+      if (autoplayTimer) clearInterval(autoplayTimer);
+      if (!isAutoplaying) return;
+      autoplayTimer = setInterval(() => {
+        updateCoverflow(currentIndex + 1, false);
+      }, AUTO_INTERVAL);
+    }
+
+    function pauseAutoplay() {
+      if (autoplayTimer) {
+        clearInterval(autoplayTimer);
+        autoplayTimer = null;
+      }
+    }
+
+    // Navigation Buttons
+    if (prevBtn) {
+      prevBtn.addEventListener('click', () => {
+        updateCoverflow(currentIndex - 1);
+      });
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => {
+        updateCoverflow(currentIndex + 1);
+      });
+    }
+
+    // Card Clicks (Center opens modal; Left/Right rotates to center)
+    cards.forEach((card, idx) => {
+      card.addEventListener('click', () => {
+        if (card.classList.contains('pos-center')) {
+          openLightbox(idx);
+        } else {
+          updateCoverflow(idx);
+        }
       });
     });
-    previous.addEventListener('click', () => showPhoto(current - 1));
-    next.addEventListener('click', () => showPhoto(current + 1));
-    dialog.addEventListener('keydown', (event) => {
-      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
-      event.preventDefault();
-      showPhoto(current + (event.key === 'ArrowRight' ? 1 : -1));
+
+    // Pagination Dots Clicks
+    dots.forEach((dot, idx) => {
+      dot.addEventListener('click', () => {
+        updateCoverflow(idx);
+      });
     });
-    const figure = dialog.querySelector('.viewer-figure');
-    figure.addEventListener('touchstart', (event) => {
-      swipeStart = event.touches.length === 1 ? event.touches[0] : null;
-    }, { passive: true });
-    figure.addEventListener('touchend', (event) => {
-      if (!swipeStart || event.touches.length) return;
-      const touch = event.changedTouches[0];
-      const dx = touch.clientX - swipeStart.clientX;
-      const dy = touch.clientY - swipeStart.clientY;
-      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4) showPhoto(current + (dx < 0 ? 1 : -1));
-      swipeStart = null;
-    }, { passive: true });
-    figure.addEventListener('touchcancel', () => { swipeStart = null; });
+
+    // Pause Autoplay on Hover
+    if (stage) {
+      stage.addEventListener('mouseenter', () => {
+        pauseAutoplay();
+      });
+      stage.addEventListener('mouseleave', () => {
+        if (isAutoplaying) resetAutoplay();
+      });
+
+      // Keyboard navigation when stage is focused
+      stage.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          updateCoverflow(currentIndex - 1);
+        } else if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          updateCoverflow(currentIndex + 1);
+        } else if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openLightbox(currentIndex);
+        }
+      });
+
+      // Touch swipe gestures
+      let touchStartX = null;
+      stage.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 1) {
+          touchStartX = e.touches[0].clientX;
+        }
+      }, { passive: true });
+
+      stage.addEventListener('touchend', (e) => {
+        if (touchStartX === null || !e.changedTouches.length) return;
+        const diffX = e.changedTouches[0].clientX - touchStartX;
+        touchStartX = null;
+        if (Math.abs(diffX) > 40) {
+          updateCoverflow(currentIndex + (diffX < 0 ? 1 : -1));
+        }
+      }, { passive: true });
+    }
+
+    // =========================================================================
+    // Lightbox Dialog Integration
+    // =========================================================================
+    let lightboxCurrent = 0;
+
+    function openLightbox(idx) {
+      if (!dialog || !photos.length) return;
+      lightboxCurrent = (idx + photos.length) % photos.length;
+      updateLightboxPhoto();
+      dialog.showModal();
+    }
+
+    function updateLightboxPhoto() {
+      const p = photos[lightboxCurrent];
+      if (!p) return;
+      if (viewerImage) {
+        viewerImage.src = p.src;
+        viewerImage.alt = p.alt;
+      }
+      if (viewerCaption) viewerCaption.textContent = p.caption;
+      if (viewerCount) viewerCount.textContent = `${lightboxCurrent + 1} / ${photos.length}`;
+      if (viewerPrev) viewerPrev.disabled = photos.length <= 1;
+      if (viewerNext) viewerNext.disabled = photos.length <= 1;
+    }
+
+    if (viewerPrev) {
+      viewerPrev.addEventListener('click', () => {
+        lightboxCurrent = (lightboxCurrent - 1 + photos.length) % photos.length;
+        updateLightboxPhoto();
+      });
+    }
+
+    if (viewerNext) {
+      viewerNext.addEventListener('click', () => {
+        lightboxCurrent = (lightboxCurrent + 1) % photos.length;
+        updateLightboxPhoto();
+      });
+    }
+
+    if (dialog) {
+      dialog.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          lightboxCurrent = (lightboxCurrent - 1 + photos.length) % photos.length;
+          updateLightboxPhoto();
+        } else if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          lightboxCurrent = (lightboxCurrent + 1) % photos.length;
+          updateLightboxPhoto();
+        }
+      });
+
+      const figure = dialog.querySelector('.viewer-figure');
+      if (figure) {
+        let touchStart = null;
+        figure.addEventListener('touchstart', (e) => {
+          touchStart = e.touches.length === 1 ? e.touches[0].clientX : null;
+        }, { passive: true });
+        figure.addEventListener('touchend', (e) => {
+          if (touchStart === null || !e.changedTouches.length) return;
+          const diff = e.changedTouches[0].clientX - touchStart;
+          touchStart = null;
+          if (Math.abs(diff) > 40) {
+            lightboxCurrent = (lightboxCurrent + (diff < 0 ? 1 : -1) + photos.length) % photos.length;
+            updateLightboxPhoto();
+          }
+        }, { passive: true });
+      }
+    }
+
+    // Initialize Coverflow and start autoplay
+    updateCoverflow(0);
+    resetAutoplay();
   }
 
   function initRsvp() {
@@ -725,7 +915,7 @@
         gain.disconnect();
       });
       this.droneOscillators = [];
-      if (this.ctx && this.ctx.state === 'running') this.ctx.suspend().catch(() => {});
+      if (this.ctx && this.ctx.state === 'running') this.ctx.suspend().catch(() => { });
     }
   }
 

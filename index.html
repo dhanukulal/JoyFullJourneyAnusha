@@ -13,12 +13,12 @@
   <title>Anusha &amp; Rakshith | Wedding Invitation</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/cormorant-regular.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=3.0">
-  <link rel="stylesheet" href="entrance-cinematic.css?v=3.0">
+  <link rel="stylesheet" href="styles.css?v=4.6">
+  <link rel="stylesheet" href="entrance-cinematic.css?v=4.6">
   <link rel="preload" href="assets/entrance/door-left.webp" as="image" type="image/webp">
   <link rel="preload" href="assets/entrance/scene.webp" as="image" type="image/webp">
-  <script src="entrance-cinematic.js?v=3.0" defer></script>
-  <script src="app.js?v=3.0" defer></script>
+  <script src="entrance-cinematic.js?v=4.6" defer></script>
+  <script src="app.js?v=4.6" defer></script>
 </head>
 
 <body>
@@ -297,300 +297,388 @@
     </section>
 
     <section class="section details-section wrap" id="details" aria-labelledby="details-title">
-      <div class="section-heading details-heading">
-        <svg class="section-flower" aria-hidden="true">
-          <use href="#icon-flower" />
-        </svg>
-        <p class="eyebrow">Anusha &amp; Rakshith</p>
-        <h2 id="details-title">Wedding details</h2>
-        <p>Essential information for our guests</p>
+      <div class="invitation-section-header">
+        <span class="invitation-badge-ornament" aria-hidden="true">✦ ✦ ✦</span>
+        <h2 id="details-title">Wedding Details</h2>
+        <p class="invitation-section-sub">Ceremony schedule, sacred venue, and host information</p>
       </div>
 
-      <div class="details-triptych">
+      <div class="wedding-details-panel">
         <!-- Item 1: Date & Time -->
-        <div class="detail-block">
-          <div class="detail-badge-icon" aria-hidden="true">
-            <svg class="icon"><use href="#icon-calendar" /></svg>
+        <article class="detail-tile">
+          <div class="detail-tile-header">
+            <span class="detail-tile-icon" aria-hidden="true">
+              <svg class="icon">
+                <use href="#icon-calendar" />
+              </svg>
+            </span>
+            <span class="detail-tile-tag">Auspicious Date</span>
           </div>
-          <span class="detail-label">Date &amp; Time</span>
-          <h3 class="detail-main">Sunday, 10 Jan 2027</h3>
-          <p class="detail-sub">Ceremony at <time id="wedding-start" datetime="2027-01-10T12:10:00+05:30">12:10 PM IST</time></p>
-          <a class="detail-link" href="#schedule">
-            <span>View program</span>
+          <h3 class="detail-tile-title">Sunday, 10 Jan 2027</h3>
+          <p class="detail-tile-meta">Ceremony at <time id="wedding-start" datetime="2027-01-10T12:10:00+05:30">12:10 PM
+              IST</time></p>
+          <a class="detail-tile-link" href="#schedule">
+            <span>View timeline</span>
             <span aria-hidden="true">&rarr;</span>
           </a>
-        </div>
-
-        <div class="details-sep" aria-hidden="true"></div>
+        </article>
 
         <!-- Item 2: Venue -->
-        <div class="detail-block">
-          <div class="detail-badge-icon" aria-hidden="true">
-            <svg class="icon"><use href="#icon-pin" /></svg>
+        <article class="detail-tile">
+          <div class="detail-tile-header">
+            <span class="detail-tile-icon" aria-hidden="true">
+              <svg class="icon">
+                <use href="#icon-pin" />
+              </svg>
+            </span>
+            <span class="detail-tile-tag">Ceremonial Venue</span>
           </div>
-          <span class="detail-label">Wedding Venue</span>
-          <h3 class="detail-main" id="venue-name">St. Sebastian Centenary Auditorium</h3>
-          <p class="detail-sub" id="venue-area">Bendurwell, Mangaluru</p>
-          <div class="venue-actions">
+          <h3 class="detail-tile-title" id="venue-name">St. Sebastian Centenary Auditorium</h3>
+          <p class="detail-tile-meta" id="venue-area">Bendurwell, Mangaluru</p>
+          <div class="detail-tile-buttons">
             <button class="button button-small button-outline venue-btn" type="button" data-dialog="map-dialog">
-              <svg class="icon" aria-hidden="true"><use href="#icon-zoom" /></svg>
+              <svg class="icon" aria-hidden="true">
+                <use href="#icon-zoom" />
+              </svg>
               <span>Map preview</span>
             </button>
             <a class="button button-small button-primary venue-btn" id="venue-directions"
               href="https://www.google.com/maps/dir/?api=1&amp;destination=St+Sebastian+Centenary+Auditorium%2C+Bendurwell%2C+Mangaluru"
               target="_blank" rel="noopener noreferrer">
-              <svg class="icon" aria-hidden="true"><use href="#icon-pin" /></svg>
+              <svg class="icon" aria-hidden="true">
+                <use href="#icon-pin" />
+              </svg>
               <span>Directions</span>
             </a>
           </div>
-        </div>
-
-        <div class="details-sep" aria-hidden="true"></div>
+        </article>
 
         <!-- Item 3: Hosts & Contact -->
-        <div class="detail-block">
-          <div class="detail-badge-icon" aria-hidden="true">
-            <svg class="icon"><use href="#icon-heart" /></svg>
+        <article class="detail-tile">
+          <div class="detail-tile-header">
+            <span class="detail-tile-icon" aria-hidden="true">
+              <svg class="icon">
+                <use href="#icon-heart" />
+              </svg>
+            </span>
+            <span class="detail-tile-tag">Warmest Hosts</span>
           </div>
-          <span class="detail-label">Hosts &amp; Contact</span>
-          <h3 class="detail-main">Mrs. Amita &amp; Mr. Anand Kottari</h3>
-          <p class="detail-sub">Madoli, Panemangaluru</p>
-          <div class="contact-pill-group">
+          <h3 class="detail-tile-title">Mrs. Amita &amp; Mr. Anand Kottari</h3>
+          <p class="detail-tile-meta">Madoli, Panemangaluru</p>
+          <div class="detail-tile-contacts">
             <a class="contact-pill contact-number" href="tel:+919164909144" aria-label="Call 91649 09144">
-              <svg class="icon" aria-hidden="true"><use href="#icon-phone" /></svg>
+              <svg class="icon" aria-hidden="true">
+                <use href="#icon-phone" />
+              </svg>
               <span>91649 09144</span>
             </a>
             <a class="contact-pill contact-number" href="tel:+919448164187" aria-label="Call 94481 64187">
-              <svg class="icon" aria-hidden="true"><use href="#icon-phone" /></svg>
+              <svg class="icon" aria-hidden="true">
+                <use href="#icon-phone" />
+              </svg>
               <span>94481 64187</span>
             </a>
           </div>
-        </div>
+        </article>
       </div>
     </section>
 
     <section class="section schedule-section" id="schedule" aria-labelledby="schedule-title">
       <div class="wrap schedule-wrap">
-        <div class="patrika-scroll">
-          <div class="patrika-top-filigree" aria-hidden="true">
-            <span class="filigree-line"></span>
-            <svg class="patrika-mandala" viewBox="0 0 48 48">
-              <path d="M24 20c-4-6-4-12 0-17 4 5 4 11 0 17Zm4 4c6-4 12-4 17 0-5 4-11 4-17 0Zm-4 4c4 6 4 12 0 17-4-5-4-11 0-17Zm-4-4c-6 4-12 4-17 0 5-4 11-4 17 0Zm6-3c1-7 5-11 12-12-1 7-5 11-12 12Zm1 5c7 1 11 5 12 12-7-1-11-5-12-12Zm-5 1c-1 7-5 11-12 12 1-7 5-11 12-12Zm-1-5c-7-1-11-5-12-12 7 1 11 5 12 12Z" fill="none" stroke="currentColor" stroke-width="1.3" />
-              <circle cx="24" cy="24" r="2.5" fill="currentColor" />
+        <div class="invitation-section-header">
+          <span class="invitation-badge-ornament" aria-hidden="true">✦ ✦ ✦</span>
+          <h2 id="schedule-title">Wedding Schedule</h2>
+          <p class="invitation-section-sub">Sunday, 10 January 2027 · Indian Standard Time</p>
+        </div>
+
+        <div class="schedule-streamline">
+          <div class="streamline-node">
+            <div class="streamline-time">
+              <time datetime="2027-01-10T08:30:00+05:30">8:30 AM</time>
+              <span class="streamline-label">Morning</span>
+            </div>
+            <div class="streamline-marker" aria-hidden="true">
+              <span class="streamline-point"></span>
+              <span class="streamline-rail"></span>
+            </div>
+            <div class="streamline-content">
+              <h3>Bride’s Procession</h3>
+              <p>Departure with sacred blessings from the bride’s home.</p>
+            </div>
+          </div>
+
+          <div class="streamline-node streamline-node-main">
+            <div class="streamline-time">
+              <time datetime="2027-01-10T12:10:00+05:30">12:10 PM</time>
+              <span class="streamline-label streamline-label-gold">Sumuhurtham</span>
+            </div>
+            <div class="streamline-marker" aria-hidden="true">
+              <span class="streamline-point streamline-point-gold">❖</span>
+            </div>
+            <div class="streamline-content">
+              <h3>Wedding Ceremony</h3>
+              <p>St. Sebastian Centenary Auditorium, Bendurwell, Mangaluru.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="schedule-btn-wrap">
+          <button class="button button-small button-outline schedule-cal-btn" type="button"
+            data-dialog="calendar-dialog">
+            <svg class="icon" aria-hidden="true">
+              <use href="#icon-calendar" />
             </svg>
-            <span class="filigree-line"></span>
-          </div>
-
-          <p class="patrika-eyebrow">Sunday, 10 January 2027</p>
-          <h2 class="patrika-title" id="schedule-title">Wedding Schedule</h2>
-          <p class="patrika-lead">Auspicious Ceremonial Programme</p>
-
-          <div class="patrika-events">
-            <!-- Event 1 -->
-            <div class="patrika-row">
-              <div class="patrika-time">
-                <time datetime="2027-01-10T08:30:00+05:30">08:30 AM</time>
-                <small>Morning</small>
-              </div>
-              <div class="patrika-point" aria-hidden="true">
-                <span class="point-symbol">✦</span>
-              </div>
-              <div class="patrika-desc">
-                <h3>Bride’s Procession</h3>
-                <p>Departure with blessings from the bride’s home</p>
-              </div>
-            </div>
-
-            <!-- Ornamental divider -->
-            <div class="patrika-mid-line" aria-hidden="true"></div>
-
-            <!-- Event 2 -->
-            <div class="patrika-row patrika-row-highlight">
-              <div class="patrika-time">
-                <time datetime="2027-01-10T12:10:00+05:30">12:10 PM</time>
-                <small class="tag-muhurtham">Sumuhurtham</small>
-              </div>
-              <div class="patrika-point" aria-hidden="true">
-                <span class="point-symbol point-gold">❖</span>
-              </div>
-              <div class="patrika-desc">
-                <h3>Wedding Ceremony</h3>
-                <p>St. Sebastian Centenary Auditorium, Bendurwell, Mangaluru</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="patrika-footer">
-            <button class="button button-small button-outline patrika-cal-btn" type="button" data-dialog="calendar-dialog">
-              <svg class="icon" aria-hidden="true"><use href="#icon-calendar" /></svg>
-              <span>Add to calendar</span>
-            </button>
-          </div>
+            <span>Add to calendar</span>
+          </button>
         </div>
       </div>
     </section>
 
     <section class="section gallery-section" id="gallery" aria-labelledby="gallery-title">
-      <div class="wrap">
-        <div class="gallery-heading">
-          <div class="section-heading">
-            <h2 id="gallery-title">Wedding gallery</h2>
-          </div>
-          <div id="gallery-filters" class="gallery-filters" role="group" aria-label="Filter gallery images" hidden>
-            <button type="button" data-filter="all" aria-pressed="true">All photos</button>
-          </div>
+      <div class="wrap gallery-3d-wrap">
+        <div class="gallery-heading-center">
+          <span class="invitation-badge-ornament" aria-hidden="true">✦ ✦ ✦</span>
+          <h2 id="gallery-title" class="gallery-title-3d">Engagement Moments</h2>
+          <p class="gallery-sub-3d">Cherished highlights from our engagement journey</p>
         </div>
-        <div class="gallery-grid gallery-photo-grid" id="gallery-grid">
-          <a class="gallery-item" href="assets/gallery/1001917477.jpg%20(1).jpeg" data-category="photos"
-            data-caption="Anusha &amp; Rakshith ? Photo 1">
-            <img src="assets/gallery/1001917477.jpg%20(1).jpeg" loading="lazy" decoding="async"
-              alt="Anusha and Rakshith ? gallery photo 1">
-            <span class="gallery-caption">Anusha &amp; Rakshith ? Photo 1 <svg class="icon" aria-hidden="true">
-                <use href="#icon-zoom" />
-              </svg></span>
-          </a>
-          <a class="gallery-item" href="assets/gallery/1001917488.jpg%20(2).jpeg" data-category="photos"
-            data-caption="Anusha &amp; Rakshith ? Photo 2">
-            <img src="assets/gallery/1001917488.jpg%20(2).jpeg" loading="lazy" decoding="async"
-              alt="Anusha and Rakshith ? gallery photo 2">
-            <span class="gallery-caption">Anusha &amp; Rakshith ? Photo 2 <svg class="icon" aria-hidden="true">
-                <use href="#icon-zoom" />
-              </svg></span>
-          </a>
-          <a class="gallery-item" href="assets/gallery/1001917510.jpg%20(1).jpeg" data-category="photos"
-            data-caption="Anusha &amp; Rakshith ? Photo 3">
-            <img src="assets/gallery/1001917510.jpg%20(1).jpeg" loading="lazy" decoding="async"
-              alt="Anusha and Rakshith ? gallery photo 3">
-            <span class="gallery-caption">Anusha &amp; Rakshith ? Photo 3 <svg class="icon" aria-hidden="true">
-                <use href="#icon-zoom" />
-              </svg></span>
-          </a>
-          <a class="gallery-item" href="assets/gallery/1001917511.jpg%20(1).jpeg" data-category="photos"
-            data-caption="Anusha &amp; Rakshith ? Photo 4">
-            <img src="assets/gallery/1001917511.jpg%20(1).jpeg" loading="lazy" decoding="async"
-              alt="Anusha and Rakshith ? gallery photo 4">
-            <span class="gallery-caption">Anusha &amp; Rakshith ? Photo 4 <svg class="icon" aria-hidden="true">
-                <use href="#icon-zoom" />
-              </svg></span>
-          </a>
-          <a class="gallery-item" href="assets/gallery/1001917519.jpg%20(1).jpeg" data-category="photos"
-            data-caption="Anusha &amp; Rakshith ? Photo 5">
-            <img src="assets/gallery/1001917519.jpg%20(1).jpeg" loading="lazy" decoding="async"
-              alt="Anusha and Rakshith ? gallery photo 5">
-            <span class="gallery-caption">Anusha &amp; Rakshith ? Photo 5 <svg class="icon" aria-hidden="true">
-                <use href="#icon-zoom" />
-              </svg></span>
-          </a>
-          <a class="gallery-item" href="assets/gallery/1001917522.jpg%20(1).jpeg" data-category="photos"
-            data-caption="Anusha &amp; Rakshith ? Photo 6">
-            <img src="assets/gallery/1001917522.jpg%20(1).jpeg" loading="lazy" decoding="async"
-              alt="Anusha and Rakshith ? gallery photo 6">
-            <span class="gallery-caption">Anusha &amp; Rakshith ? Photo 6 <svg class="icon" aria-hidden="true">
-                <use href="#icon-zoom" />
-              </svg></span>
-          </a>
-          <a class="gallery-item" href="assets/gallery/D-2.JPG%20(1).jpeg" data-category="photos"
-            data-caption="Anusha &amp; Rakshith ? Photo 7">
-            <img src="assets/gallery/D-2.JPG%20(1).jpeg" loading="lazy" decoding="async"
-              alt="Anusha and Rakshith ? gallery photo 7">
-            <span class="gallery-caption">Anusha &amp; Rakshith ? Photo 7 <svg class="icon" aria-hidden="true">
-                <use href="#icon-zoom" />
-              </svg></span>
-          </a>
-          <a class="gallery-item" href="assets/gallery/D-5.JPG%20(1).jpeg" data-category="photos"
-            data-caption="Anusha &amp; Rakshith ? Photo 8">
-            <img src="assets/gallery/D-5.JPG%20(1).jpeg" loading="lazy" decoding="async"
-              alt="Anusha and Rakshith ? gallery photo 8">
-            <span class="gallery-caption">Anusha &amp; Rakshith ? Photo 8 <svg class="icon" aria-hidden="true">
-                <use href="#icon-zoom" />
-              </svg></span>
-          </a>
-          <a class="gallery-item" href="assets/gallery/D-6.JPG%20(1).jpeg" data-category="photos"
-            data-caption="Anusha &amp; Rakshith ? Photo 9">
-            <img src="assets/gallery/D-6.JPG%20(1).jpeg" loading="lazy" decoding="async"
-              alt="Anusha and Rakshith ? gallery photo 9">
-            <span class="gallery-caption">Anusha &amp; Rakshith ? Photo 9 <svg class="icon" aria-hidden="true">
-                <use href="#icon-zoom" />
-              </svg></span>
-          </a>
-          <a class="gallery-item" href="assets/gallery/D-7.JPG%20(1).jpeg" data-category="photos"
-            data-caption="Anusha &amp; Rakshith ? Photo 10">
-            <img src="assets/gallery/D-7.JPG%20(1).jpeg" loading="lazy" decoding="async"
-              alt="Anusha and Rakshith ? gallery photo 10">
-            <span class="gallery-caption">Anusha &amp; Rakshith ? Photo 10 <svg class="icon" aria-hidden="true">
-                <use href="#icon-zoom" />
-              </svg></span>
-          </a>
-          <a class="gallery-item" href="assets/gallery/D-8.JPG%20(1).jpeg" data-category="photos"
-            data-caption="Anusha &amp; Rakshith ? Photo 11">
-            <img src="assets/gallery/D-8.JPG%20(1).jpeg" loading="lazy" decoding="async"
-              alt="Anusha and Rakshith ? gallery photo 11">
-            <span class="gallery-caption">Anusha &amp; Rakshith ? Photo 11 <svg class="icon" aria-hidden="true">
-                <use href="#icon-zoom" />
-              </svg></span>
-          </a>
-          <a class="gallery-item" href="assets/gallery/D-10.JPG%20(1).jpeg" data-category="photos"
-            data-caption="Anusha &amp; Rakshith ? Photo 12">
-            <img src="assets/gallery/D-10.JPG%20(1).jpeg" loading="lazy" decoding="async"
-              alt="Anusha and Rakshith ? gallery photo 12">
-            <span class="gallery-caption">Anusha &amp; Rakshith ? Photo 12 <svg class="icon" aria-hidden="true">
-                <use href="#icon-zoom" />
-              </svg></span>
-          </a>
-          <a class="gallery-item" href="assets/gallery/D-14.JPG%20(1).jpeg" data-category="photos"
-            data-caption="Anusha &amp; Rakshith ? Photo 13">
-            <img src="assets/gallery/D-14.JPG%20(1).jpeg" loading="lazy" decoding="async"
-              alt="Anusha and Rakshith ? gallery photo 13">
-            <span class="gallery-caption">Anusha &amp; Rakshith ? Photo 13 <svg class="icon" aria-hidden="true">
-                <use href="#icon-zoom" />
-              </svg></span>
-          </a>
-          <a class="gallery-item" href="assets/gallery/D-15.JPG%20(1).jpeg" data-category="photos"
-            data-caption="Anusha &amp; Rakshith ? Photo 14">
-            <img src="assets/gallery/D-15.JPG%20(1).jpeg" loading="lazy" decoding="async"
-              alt="Anusha and Rakshith ? gallery photo 14">
-            <span class="gallery-caption">Anusha &amp; Rakshith ? Photo 14 <svg class="icon" aria-hidden="true">
-                <use href="#icon-zoom" />
-              </svg></span>
+
+        <!-- 3D CAROUSEL COVERFLOW STAGE -->
+        <div class="coverflow-container" id="coverflow-container">
+          <!-- Circular Navigation Arrow Left -->
+          <button type="button" class="coverflow-arrow coverflow-prev" id="coverflow-prev" aria-label="Previous photo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6" />
+            </svg>
+          </button>
+
+          <!-- 3D Perspective Stage -->
+          <div class="coverflow-stage" id="coverflow-stage" tabindex="0" role="region" aria-roledescription="carousel"
+            aria-label="Engagement Moments Carousel">
+            <div class="coverflow-track" id="coverflow-track">
+              <!-- 14 3D Rotating Cards with Crystal HD Rendering -->
+              <div class="coverflow-card pos-center" data-index="0"
+                data-caption="Anusha &amp; Rakshith · A Cherished Smile">
+                <div class="coverflow-card-inner">
+                  <img src="assets/gallery/1001917477.jpg%20(1).jpeg" alt="Anusha and Rakshith - A Cherished Smile"
+                    decoding="async">
+                </div>
+              </div>
+
+              <div class="coverflow-card pos-right-1" data-index="1"
+                data-caption="Anusha &amp; Rakshith · Traditional Grace">
+                <div class="coverflow-card-inner">
+                  <img src="assets/gallery/1001917488.jpg%20(2).jpeg" alt="Anusha and Rakshith - Traditional Grace"
+                    decoding="async">
+                </div>
+              </div>
+
+              <div class="coverflow-card pos-right-2" data-index="2"
+                data-caption="Anusha &amp; Rakshith · Sacred Promise">
+                <div class="coverflow-card-inner">
+                  <img src="assets/gallery/1001917510.jpg%20(1).jpeg" alt="Anusha and Rakshith - Sacred Promise"
+                    decoding="async">
+                </div>
+              </div>
+
+              <div class="coverflow-card pos-hidden" data-index="3"
+                data-caption="Anusha &amp; Rakshith · Bound by Love">
+                <div class="coverflow-card-inner">
+                  <img src="assets/gallery/1001917511.jpg%20(1).jpeg" alt="Anusha and Rakshith - Bound by Love"
+                    decoding="async">
+                </div>
+              </div>
+
+              <div class="coverflow-card pos-hidden" data-index="4"
+                data-caption="Anusha &amp; Rakshith · Joyous Blessings">
+                <div class="coverflow-card-inner">
+                  <img src="assets/gallery/1001917519.jpg%20(1).jpeg" alt="Anusha and Rakshith - Joyous Blessings"
+                    decoding="async">
+                </div>
+              </div>
+
+              <div class="coverflow-card pos-hidden" data-index="5"
+                data-caption="Anusha &amp; Rakshith · Together in Harmony">
+                <div class="coverflow-card-inner">
+                  <img src="assets/gallery/1001917522.jpg%20(1).jpeg" alt="Anusha and Rakshith - Together in Harmony"
+                    decoding="async">
+                </div>
+              </div>
+
+              <div class="coverflow-card pos-hidden" data-index="6"
+                data-caption="Anusha &amp; Rakshith · Golden Radiance">
+                <div class="coverflow-card-inner">
+                  <img src="assets/gallery/D-2.JPG%20(1).jpeg" alt="Anusha and Rakshith - Golden Radiance"
+                    decoding="async">
+                </div>
+              </div>
+
+              <div class="coverflow-card pos-hidden" data-index="7"
+                data-caption="Anusha &amp; Rakshith · Two Hearts, One Journey">
+                <div class="coverflow-card-inner">
+                  <img src="assets/gallery/D-5.JPG%20(1).jpeg" alt="Anusha and Rakshith - Two Hearts, One Journey"
+                    decoding="async">
+                </div>
+              </div>
+
+              <div class="coverflow-card pos-hidden" data-index="8"
+                data-caption="Anusha &amp; Rakshith · Festal Elegance">
+                <div class="coverflow-card-inner">
+                  <img src="assets/gallery/D-6.JPG%20(1).jpeg" alt="Anusha and Rakshith - Festal Elegance"
+                    decoding="async">
+                </div>
+              </div>
+
+              <div class="coverflow-card pos-hidden" data-index="9"
+                data-caption="Anusha &amp; Rakshith · Tender Glance">
+                <div class="coverflow-card-inner">
+                  <img src="assets/gallery/D-7.JPG%20(1).jpeg" alt="Anusha and Rakshith - Tender Glance"
+                    decoding="async">
+                </div>
+              </div>
+
+              <div class="coverflow-card pos-hidden" data-index="10"
+                data-caption="Anusha &amp; Rakshith · Celebration of Togetherness">
+                <div class="coverflow-card-inner">
+                  <img src="assets/gallery/D-8.JPG%20(1).jpeg" alt="Anusha and Rakshith - Celebration of Togetherness"
+                    decoding="async">
+                </div>
+              </div>
+
+              <div class="coverflow-card pos-hidden" data-index="11"
+                data-caption="Anusha &amp; Rakshith · Smiles &amp; Traditions">
+                <div class="coverflow-card-inner">
+                  <img src="assets/gallery/D-10.JPG%20(1).jpeg" alt="Anusha and Rakshith - Smiles &amp; Traditions"
+                    decoding="async">
+                </div>
+              </div>
+
+              <div class="coverflow-card pos-left-2" data-index="12"
+                data-caption="Anusha &amp; Rakshith · Timeless Memories">
+                <div class="coverflow-card-inner">
+                  <img src="assets/gallery/D-14.JPG%20(1).jpeg" alt="Anusha and Rakshith - Timeless Memories"
+                    decoding="async">
+                </div>
+              </div>
+
+              <div class="coverflow-card pos-left-1" data-index="13"
+                data-caption="Anusha &amp; Rakshith · Beginning of Forever">
+                <div class="coverflow-card-inner">
+                  <img src="assets/gallery/D-15.JPG%20(1).jpeg" alt="Anusha and Rakshith - Beginning of Forever"
+                    decoding="async">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Circular Navigation Arrow Right -->
+          <button type="button" class="coverflow-arrow coverflow-next" id="coverflow-next" aria-label="Next photo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Active Caption & Counter -->
+        <div class="coverflow-meta">
+          <span class="coverflow-counter" id="coverflow-counter">01 / 14</span>
+          <h3 class="coverflow-title" id="coverflow-title">A Cherished Smile</h3>
+        </div>
+
+        <!-- Pagination Dots -->
+        <div class="coverflow-dots" id="coverflow-dots" role="tablist" aria-label="3D Carousel Pagination">
+          <button type="button" class="coverflow-dot active" data-index="0" role="tab" aria-selected="true"
+            aria-label="Go to slide 1"></button>
+          <button type="button" class="coverflow-dot" data-index="1" role="tab" aria-selected="false"
+            aria-label="Go to slide 2"></button>
+          <button type="button" class="coverflow-dot" data-index="2" role="tab" aria-selected="false"
+            aria-label="Go to slide 3"></button>
+          <button type="button" class="coverflow-dot" data-index="3" role="tab" aria-selected="false"
+            aria-label="Go to slide 4"></button>
+          <button type="button" class="coverflow-dot" data-index="4" role="tab" aria-selected="false"
+            aria-label="Go to slide 5"></button>
+          <button type="button" class="coverflow-dot" data-index="5" role="tab" aria-selected="false"
+            aria-label="Go to slide 6"></button>
+          <button type="button" class="coverflow-dot" data-index="6" role="tab" aria-selected="false"
+            aria-label="Go to slide 7"></button>
+          <button type="button" class="coverflow-dot" data-index="7" role="tab" aria-selected="false"
+            aria-label="Go to slide 8"></button>
+          <button type="button" class="coverflow-dot" data-index="8" role="tab" aria-selected="false"
+            aria-label="Go to slide 9"></button>
+          <button type="button" class="coverflow-dot" data-index="9" role="tab" aria-selected="false"
+            aria-label="Go to slide 10"></button>
+          <button type="button" class="coverflow-dot" data-index="10" role="tab" aria-selected="false"
+            aria-label="Go to slide 11"></button>
+          <button type="button" class="coverflow-dot" data-index="11" role="tab" aria-selected="false"
+            aria-label="Go to slide 12"></button>
+          <button type="button" class="coverflow-dot" data-index="12" role="tab" aria-selected="false"
+            aria-label="Go to slide 13"></button>
+          <button type="button" class="coverflow-dot" data-index="13" role="tab" aria-selected="false"
+            aria-label="Go to slide 14"></button>
+        </div>
+
+        <!-- <p class="gallery-note">Click the center photo to view in full resolution.</p> -->
+
+        <!-- Redesigned Single Traditional Invitation Download Button -->
+        <div class="gallery-kannada-wrap">
+          <a class="gallery-kannada-btn" href="assets/kannada-invitation-card.jpg"
+            download="anusha-rakshith-invitation-kannada.jpg" target="_blank" rel="noopener">
+            <svg class="kannada-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            <span>Download Original Card (Kannada)</span>
           </a>
         </div>
-        <p class="gallery-note">A few moments from our journey together.</p>
-        <a class="button button-small button-light card-download" href="assets/kannada-invitation-card.jpg"
-          download="anusha-rakshith-invitation-kannada.jpg" target="_blank" rel="noopener">Download the original card
-          (Kannada)</a>
       </div>
     </section>
 
     <section class="section rsvp-section" id="rsvp" aria-labelledby="rsvp-title">
-      <div class="wrap rsvp-layout">
-        <div class="section-heading rsvp-heading">
-          <p class="eyebrow">Anusha &amp; Rakshith</p>
-          <h2 id="rsvp-title">Will you join us?</h2>
-          <p>Prepare your reply, then share it with the family.</p>
+      <div class="wrap rsvp-wrap-compact">
+        <div class="invitation-section-header">
+          <span class="invitation-badge-ornament" aria-hidden="true">✦ ✦ ✦</span>
+          <h2 id="rsvp-title">Will You Join Us?</h2>
+          <p class="invitation-section-sub">Please confirm your presence so we can warmly prepare for you</p>
         </div>
-        <div class="form-card">
+
+        <div class="rsvp-card-elevated">
           <form id="rsvp-form" aria-describedby="rsvp-note">
-            <div class="field"><label for="rsvp-name">Your name</label><input id="rsvp-name" autocomplete="name"
-                maxlength="80" required></div>
-            <fieldset class="attendance-field">
-              <legend>Will you attend?</legend>
-              <div class="choice-row">
-                <label><input type="radio" name="attendance" value="yes" required> Yes, I’ll attend</label>
-                <label><input type="radio" name="attendance" value="no" required> I’m unable to attend</label>
+            <div class="rsvp-form-grid">
+              <div class="field">
+                <label for="rsvp-name">Your Full Name</label>
+                <input id="rsvp-name" autocomplete="name" maxlength="80" placeholder="e.g. Anand &amp; family" required>
               </div>
-            </fieldset>
+
+              <fieldset class="attendance-field">
+                <legend>Will you attend the ceremony?</legend>
+                <div class="choice-row">
+                  <label><input type="radio" name="attendance" value="yes" required> Yes, joyfully attending</label>
+                  <label><input type="radio" name="attendance" value="no" required> Regretfully unable</label>
+                </div>
+              </fieldset>
+            </div>
+
             <div id="party-details" class="field" hidden>
-              <label for="rsvp-count">Total guests, including you</label>
+              <label for="rsvp-count">Total guests attending (including you)</label>
               <input id="rsvp-count" type="number" min="1" step="1" value="1" required disabled>
             </div>
+
             <div class="field">
-              <label for="rsvp-note-input">A note for the family <span>(optional)</span></label>
-              <textarea id="rsvp-note-input" rows="3" maxlength="400"></textarea>
+              <label for="rsvp-note-input">Personal note or blessing <span>(optional)</span></label>
+              <textarea id="rsvp-note-input" rows="2" maxlength="400"
+                placeholder="A brief warm wish for the couple..."></textarea>
             </div>
-            <button class="button button-primary" type="submit">Prepare my reply</button>
-            <p class="form-note" id="rsvp-note">Your reply is saved on this device. Send it to the family using your
-              preferred messaging app.</p>
+
+            <div class="rsvp-submit-row">
+              <button class="button button-primary" type="submit">Prepare My Reply</button>
+              <p class="form-note" id="rsvp-note">Your reply is saved on your device to easily copy and message to the
+                hosts.</p>
+            </div>
           </form>
+
           <div class="rsvp-reply" id="rsvp-reply" hidden>
             <h3>Your reply is ready</h3>
             <p id="rsvp-summary"></p>
@@ -599,7 +687,7 @@
               <button class="button button-small button-outline" type="button" id="edit-rsvp">Edit reply</button>
             </div>
             <label for="rsvp-copy-fallback" id="rsvp-copy-label" hidden>Copy this reply to send it to the family</label>
-            <textarea id="rsvp-copy-fallback" rows="5" readonly hidden></textarea>
+            <textarea id="rsvp-copy-fallback" rows="4" readonly hidden></textarea>
           </div>
           <p id="rsvp-status" class="form-status" role="status"></p>
         </div>
@@ -607,35 +695,43 @@
     </section>
 
     <section class="section guestbook-section wrap" id="guestbook" aria-labelledby="guestbook-title">
-      <div class="section-heading">
-        <svg class="section-flower" aria-hidden="true">
-          <use href="#icon-flower" />
-        </svg>
-        <h2 id="guestbook-title">Guestbook</h2>
+      <div class="invitation-section-header">
+        <span class="invitation-badge-ornament" aria-hidden="true">✦ ✦ ✦</span>
+        <h2 id="guestbook-title">Guestbook &amp; Wishes</h2>
+        <p class="invitation-section-sub">Leave your heartfelt blessings for Anusha &amp; Rakshith</p>
       </div>
-      <div class="guestbook-layout">
-        <form class="form-card" id="guestbook-form" aria-describedby="guestbook-note">
-          <div class="field"><label for="guest-name">Your name</label><input id="guest-name" autocomplete="name"
-              required maxlength="80"></div>
-          <div class="field"><label for="guest-message">Your wish for the couple</label><textarea id="guest-message"
-              rows="4" required maxlength="500"></textarea></div>
-          <div class="guestbook-actions">
-            <button class="button button-primary" type="submit">Save my wish</button>
-            <button class="button button-text" type="button" id="wish-prompt" aria-controls="wish-prompt-text">Give me
-              an idea</button>
-          </div>
-          <p class="wish-prompt" id="wish-prompt-text" aria-live="polite" hidden></p>
-          <p class="form-note" id="guestbook-note">Wishes are saved in this browser. Copy your wish to share it with the
-            couple.</p>
-          <p id="wish-status" class="form-status" role="status"></p>
-        </form>
-        <div class="guestbook-notes" aria-labelledby="saved-wishes-title">
-          <div class="saved-wishes-heading"><svg class="icon" aria-hidden="true">
-              <use href="#icon-heart" />
+
+      <div class="guestbook-unified-panel">
+        <div class="guestbook-write-col">
+          <form class="guestbook-form-compact" id="guestbook-form" aria-describedby="guestbook-note">
+            <div class="field">
+              <label for="guest-name">Your Name</label>
+              <input id="guest-name" autocomplete="name" placeholder="Enter your name" required maxlength="80">
+            </div>
+            <div class="field">
+              <label for="guest-message">Your Blessings &amp; Message</label>
+              <textarea id="guest-message" rows="3" placeholder="Write your warm wishes for the couple..." required
+                maxlength="500"></textarea>
+            </div>
+            <div class="guestbook-actions">
+              <button class="button button-primary" type="submit">Publish My Wish</button>
+              <button class="button button-text" type="button" id="wish-prompt" aria-controls="wish-prompt-text">Need
+                inspiration?</button>
+            </div>
+            <p class="wish-prompt" id="wish-prompt-text" aria-live="polite" hidden></p>
+            <p class="form-note" id="guestbook-note">Saved privately in your browser for this celebration.</p>
+            <p id="wish-status" class="form-status" role="status"></p>
+          </form>
+        </div>
+
+        <div class="guestbook-feed-col">
+          <div class="saved-wishes-heading">
+            <svg class="icon" aria-hidden="true">
+              <use href="#icon-heart"></use>
             </svg>
-            <h3 id="saved-wishes-title">Saved wishes</h3>
+            <h3 id="saved-wishes-title">Warm Blessings</h3>
           </div>
-          <p id="wishes-empty">Your wishes will appear here.</p>
+          <p id="wishes-empty">Your recorded wishes will appear right here.</p>
           <ul id="wishes-container" class="wishes-list"></ul>
         </div>
       </div>
@@ -645,10 +741,10 @@
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <svg aria-hidden="true">
-        <use href="#icon-flower" />
+        <use href="#icon-flower"></use>
       </svg>
       <p class="footer-names">Anusha <em>&amp; Rakshith</em></p>
-      <p>10 January 2027 · Mangaluru</p>
+      <p>10 January 2027 &middot; Mangaluru</p>
       <button class="button button-small button-light keepsake-trigger" type="button" id="keepsake-trigger"
         data-dialog="keepsake-dialog" hidden>Save a keepsake</button>
       <a href="#top">Back to top</a>
@@ -681,26 +777,27 @@
           <img class="invitation-floral invitation-floral-left" src="assets/invitation-lilies.webp" alt="">
           <img class="invitation-floral invitation-floral-right" src="assets/invitation-lilies.webp" alt="">
         </div>
-        <button class="icon-button dialog-close" type="button" data-close aria-label="Close invitation"><svg
-            class="icon" aria-hidden="true">
-            <use href="#icon-close" />
-          </svg></button>
+        <button class="icon-button dialog-close" type="button" data-close aria-label="Close invitation">
+          <svg class="icon" aria-hidden="true">
+            <use href="#icon-close"></use>
+          </svg>
+        </button>
         <div class="envelope" aria-hidden="true">
           <img class="envelope-bouquet" src="assets/invitation-lilies.webp" alt="">
           <div class="envelope-back"></div>
           <div class="envelope-liner">
             <svg>
-              <use href="#icon-flower" />
+              <use href="#icon-flower"></use>
             </svg>
             <span>Anusha &amp; Rakshith</span>
             <small>10 January 2027</small>
           </div>
           <div class="envelope-front">
             <svg class="envelope-engraving engraving-left">
-              <use href="#invitation-sprig" />
+              <use href="#invitation-sprig"></use>
             </svg>
             <svg class="envelope-engraving engraving-right">
-              <use href="#invitation-sprig" />
+              <use href="#invitation-sprig"></use>
             </svg>
           </div>
           <div class="envelope-flap"></div>
@@ -709,17 +806,25 @@
           <div class="envelope-glints"></div>
         </div>
         <p class="eyebrow invitation-label">Wedding invitation</p>
-        <div class="invitation-flourish" aria-hidden="true"><svg class="icon">
-            <use href="#icon-heart" />
-          </svg></div>
+        <div class="invitation-flourish" aria-hidden="true">
+          <svg class="icon">
+            <use href="#icon-heart"></use>
+          </svg>
+        </div>
         <h2 id="envelope-title">Anusha <span>&amp;</span> <em>Rakshith</em></h2>
         <p class="invitation-details" id="invitation-date">
-          <span><svg class="icon" aria-hidden="true">
-              <use href="#icon-calendar" />
-            </svg><time datetime="2027-01-10">10 January 2027</time></span>
-          <span><svg class="icon" aria-hidden="true">
-              <use href="#icon-pin" />
-            </svg>Bendurwell, Mangaluru</span>
+          <span>
+            <svg class="icon" aria-hidden="true">
+              <use href="#icon-calendar"></use>
+            </svg>
+            <time datetime="2027-01-10">10 January 2027</time>
+          </span>
+          <span>
+            <svg class="icon" aria-hidden="true">
+              <use href="#icon-pin"></use>
+            </svg>
+            Bendurwell, Mangaluru
+          </span>
         </p>
         <button class="button invitation-open" id="reveal-invitation" type="button" autofocus>
           <span id="invitation-open-label">Open invitation</span>
@@ -751,12 +856,13 @@
   </dialog>
 
   <dialog class="dialog calendar-dialog" id="calendar-dialog" aria-labelledby="calendar-title">
-    <button class="icon-button dialog-close" type="button" data-close aria-label="Close calendar options"><svg
-        class="icon" aria-hidden="true">
-        <use href="#icon-close" />
-      </svg></button>
+    <button class="icon-button dialog-close" type="button" data-close aria-label="Close calendar options">
+      <svg class="icon" aria-hidden="true">
+        <use href="#icon-close"></use>
+      </svg>
+    </button>
     <h2 id="calendar-title">Save the date</h2>
-    <p>Sunday, 10 January 2027 · 12:10 PM IST</p>
+    <p>Sunday, 10 January 2027 &middot; 12:10 PM IST</p>
     <div class="calendar-options">
       <a class="button button-outline" id="link-gcal" target="_blank" rel="noopener noreferrer">Google Calendar</a>
       <button class="button button-outline" id="btn-download-ics" type="button">Apple Calendar or Outlook
@@ -766,10 +872,11 @@
   </dialog>
 
   <dialog class="dialog map-dialog" id="map-dialog" aria-labelledby="map-title">
-    <button class="icon-button dialog-close" type="button" data-close aria-label="Close venue map"><svg class="icon"
-        aria-hidden="true">
-        <use href="#icon-close" />
-      </svg></button>
+    <button class="icon-button dialog-close" type="button" data-close aria-label="Close venue map">
+      <svg class="icon" aria-hidden="true">
+        <use href="#icon-close"></use>
+      </svg>
+    </button>
     <h2 id="map-title">Wedding venue map</h2>
     <iframe id="venue-map" title="Map of St. Sebastian Centenary Auditorium"
       data-src="https://maps.google.com/maps?q=St%20Sebastian%20Centenary%20Auditorium%2C%20Bendurwell%2C%20Mangaluru&amp;output=embed&amp;hl=en"
@@ -780,10 +887,11 @@
   </dialog>
 
   <dialog class="dialog keepsake-dialog" id="keepsake-dialog" aria-labelledby="keepsake-title">
-    <button class="icon-button dialog-close" type="button" data-close aria-label="Close wedding keepsake"><svg
-        class="icon" aria-hidden="true">
-        <use href="#icon-close" />
-      </svg></button>
+    <button class="icon-button dialog-close" type="button" data-close aria-label="Close wedding keepsake">
+      <svg class="icon" aria-hidden="true">
+        <use href="#icon-close"></use>
+      </svg>
+    </button>
     <h2 id="keepsake-title">A wedding keepsake</h2>
     <canvas id="keepsake-art" width="1080" height="1920" role="img" aria-label="Wedding keepsake preview"
       hidden></canvas>
@@ -793,10 +901,11 @@
 
   <dialog class="dialog gallery-dialog" id="gallery-dialog" aria-labelledby="viewer-title">
     <h2 id="viewer-title" class="visually-hidden">Gallery viewer</h2>
-    <button class="icon-button dialog-close" type="button" data-close aria-label="Close gallery viewer"><svg
-        class="icon" aria-hidden="true">
-        <use href="#icon-close" />
-      </svg></button>
+    <button class="icon-button dialog-close" type="button" data-close aria-label="Close gallery viewer">
+      <svg class="icon" aria-hidden="true">
+        <use href="#icon-close"></use>
+      </svg>
+    </button>
     <figure class="viewer-figure">
       <img id="viewer-image" alt="">
       <figcaption id="viewer-caption" aria-live="polite"></figcaption>
@@ -809,10 +918,12 @@
   </dialog>
 
   <audio id="wedding-audio-track" preload="none" loop></audio>
-  <button class="button button-primary button-small quick-pause" type="button" id="quick-pause" hidden><svg class="icon"
-      aria-hidden="true">
-      <use href="#icon-music" />
-    </svg> Pause music</button>
+  <button class="button button-primary button-small quick-pause" type="button" id="quick-pause" hidden>
+    <svg class="icon" aria-hidden="true">
+      <use href="#icon-music"></use>
+    </svg>
+    Pause music
+  </button>
 </body>
 
 </html>
