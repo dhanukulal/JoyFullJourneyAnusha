@@ -1,5 +1,17 @@
 ﻿# Asset credits
 
+## Wedding schedule roses
+
+`assets/schedule-roses.webp` was created with the built-in ImageGen tool for the supplied cream, gold, and green wedding schedule reference. The transparent artwork is optimized to a 760 × 760 WebP and reused at opposite corners of the schedule and each Wedding Details card. Rings, bells, clock, leaf silhouettes, and gold flourishes are inline SVG; schedule text and the calendar button remain accessible HTML.
+
+Generation prompt:
+
+```text
+Use case: product-mockup. Asset type: transparent botanical corner decoration for a cream and gold wedding schedule website. Create one elegant L-shaped floral spray for the TOP LEFT corner: two open ivory cream roses with delicately curled petals, one smaller rosebud, tiny white blossoms with warm golden centers, and rich olive green pointed leaves on delicate stems. Flowers cluster near the upper-left with foliage trailing right across the top edge and down the left edge. The lower-right two-thirds stays empty and genuinely transparent. Style: detailed fine-art botanical illustration, softly realistic shaded petals, warm golden highlights and refined green leaves, like a luxurious printed wedding invitation. Square composition, all foliage inside the canvas with a very narrow transparent margin. No paper or colored background, no shadows outside flowers, no lettering, no borders, no rings, no UI. Genuine transparent alpha background.
+```
+
+## Existing website assets
+
 - The current cinematic entrance uses original artwork generated with the built-in ImageGen tool, optimized as seven WebP layers in `assets/entrance/`. The supplied WhatsApp image and video guided the composition and timing. Exact prompts are in `assets/entrance/PROMPTS.txt`. The original vector entrance assets remain as earlier design iterations.
 - Great Vibes calligraphy is from the Google Fonts repository, distributed under the SIL Open Font License; see `assets/great-vibes-license.txt`.
 - The original Kannada invitation card was supplied with the website update and is stored as `assets/kannada-invitation-card.jpg`.
@@ -68,3 +80,7 @@ Use case: product-mockup. Generate a wedding flower ornament isolated on a genui
 ```text
 Use case: identity-preserve. Create the framed welcome portrait for this couple’s traditional Karnataka wedding website. Image 1 is the user’s original photo and the only identity, age, skin tone, hair, facial expression, and outfit reference. Image 2 is a composition and scene reference only; never use its faces, hair, skin tone, or clothes. Recreate the two real adults from image 1 with high facial fidelity: keep their recognisable facial structure, eyes, eyebrows, natural smiles and complexion, the man’s short curly dark hair and trimmed beard, and the woman’s centre-parted hair, bindi, maang tikka, bridal jewellery, and henna. Preserve his cream and gold embroidered sherwani and her coral-orange silk sari and gold jewellery. Give them a new pose: standing beside each other, smiling naturally at the viewer with their own hands joined in a respectful namaskara greeting, bride on the left and groom on the right. Keep their real appearance, with natural skin texture and proportions. Scene: a warm coastal Karnataka wedding courtyard in soft golden daylight, gently blurred terracotta tiles, draped cream and maroon fabrics, white jasmine garlands and small brass oil lamps. Match image 2's balanced waist-up composition and warm golden colour grade, using photography with a restrained fine-art finish. Vertical 4:5 portrait, heads down from the top and hands kept clear and inside the central crop, both faces brightly lit and unobscured. Leave some unobtrusive greenery and garlands above their heads, no other people. No lettering, picture frame, borders or logos.
 ```
+
+## Updated welcoming portrait
+
+The current hero uses `assets/anusha-rakshith-welcome-v2.webp`, created with the built-in ImageGen tool from the supplied engagement photographs `D-15.JPG (1).jpeg` and `1001917519.jpg (1).jpeg`. Both people greet visitors with joined palms and upright heads against ivory drapes, jasmine, and cream roses. The prior portrait is preserved. The full generation prompt is in `assets/welcome-v2-prompt.txt`.

@@ -935,7 +935,7 @@
       dialog.classList.add('is-unsealing');
       const exit = dialog.getAnimations().find((animation) => animation.animationName === 'close-invitation');
       if (!exit) {
-        dialog.close();
+        dialog.classList.remove('is-unsealing'); dialog.classList.add('is-card-revealed'); dialog.querySelector('.kannada-reveal').hidden = false; viewport.scrollTop = 0; dialog.querySelector('.kannada-reveal a').focus({preventScroll:true});
         return;
       }
 
@@ -944,13 +944,14 @@
       revealStatus.textContent = 'Opening the wedding invitation.';
       if (viewport.scrollTop > 0) viewport.scrollTo({ top: 0, behavior: 'smooth' });
       const showHome = () => {
-        if (dialog.open && dialog.classList.contains('is-unsealing')) dialog.close();
+        if (dialog.open) { dialog.classList.remove('is-unsealing'); dialog.classList.add('is-card-revealed'); dialog.querySelector('.kannada-reveal').hidden = false; viewport.scrollTop = 0; dialog.querySelector('.kannada-reveal a').focus({preventScroll:true}); }
       };
       exit.finished.then(showHome, showHome);
     });
 
     dialog.addEventListener('close', () => {
-      dialog.classList.remove('is-unsealing');
+      dialog.classList.remove('is-unsealing', 'is-card-revealed');
+      dialog.querySelector('.kannada-reveal').hidden = true;
       reveal.removeAttribute('aria-disabled');
       revealLabel.textContent = 'Open invitation';
       revealStatus.textContent = '';
