@@ -44,7 +44,7 @@
   }
 
   function initNavigation() {
-    const header = byId('top');
+    const header = byId('site-header') || document.querySelector('.site-header');
     const toggle = byId('menu-toggle');
     const nav = byId('site-nav');
     const mobile = window.matchMedia('(max-width: 43rem)');
@@ -257,6 +257,7 @@
   function initKeepsake() {
     const trigger = byId('keepsake-trigger');
     const canvas = byId('keepsake-art');
+    if (!trigger || !canvas) return;
     const context = canvas.getContext('2d');
     if (!context) return;
 
@@ -713,6 +714,7 @@
       this.ctx = null;
       this.isPlaying = false;
       this.masterGain = null;
+      this.soundscapeGain = null;
       this.droneOscillators = [];
       this.ragaTimer = null;
       this.phraseIndex = 0;
@@ -749,7 +751,7 @@
 
       // Master output with gentle compressor and master gain
       this.masterGain = this.ctx.createGain();
-      this.masterGain.gain.setValueAtTime(0.55, this.ctx.currentTime);
+      this.masterGain.gain.setValueAtTime(0.75, this.ctx.currentTime);
 
       const compressor = this.ctx.createDynamicsCompressor();
       compressor.threshold.setValueAtTime(-18, this.ctx.currentTime);
@@ -761,7 +763,7 @@
     }
 
     startDrone() {
-      if (!this.ctx || this.droneOscillators.length > 0) return;
+      if (!this.ctx || !this.soundscapeGain || this.droneOscillators.length > 0) return;
 
       // Tanpura frequencies: Pa (A2 = 110Hz), Sa (D3 = 146.83Hz), Sa (146.83Hz), Sa low (D2 = 73.41Hz)
       const dronePitches = [73.41, 110.0, 146.83, 220.0];
@@ -779,18 +781,18 @@
         filter.frequency.setValueAtTime(380 + idx * 80, this.ctx.currentTime);
 
         // Subtle slow pulsating volume for Tanpura strum rhythm
-        gain.gain.setValueAtTime(0.015, this.ctx.currentTime);
+        gain.gain.setValueAtTime(0.032, this.ctx.currentTime);
         const lfo = this.ctx.createOscillator();
         const lfoGain = this.ctx.createGain();
         lfo.frequency.setValueAtTime(0.25 + idx * 0.08, this.ctx.currentTime);
-        lfoGain.gain.setValueAtTime(0.008, this.ctx.currentTime);
+        lfoGain.gain.setValueAtTime(0.015, this.ctx.currentTime);
         lfo.connect(lfoGain);
         lfoGain.connect(gain.gain);
         lfo.start();
 
         osc.connect(filter);
         filter.connect(gain);
-        gain.connect(this.masterGain);
+        gain.connect(this.soundscapeGain);
 
         osc.start();
         this.droneOscillators.push({ osc, gain, lfo });
@@ -798,7 +800,7 @@
     }
 
     playTempleBell(freq = 1174.66) {
-      if (!this.ctx || this.ctx.state !== "running") return;
+      if (!this.ctx || !this.soundscapeGain || this.ctx.state !== "running") return;
       const now = this.ctx.currentTime;
 
       // Bell fundamental and harmonic
@@ -812,12 +814,12 @@
       osc2.type = "sine";
       osc2.frequency.setValueAtTime(freq * 2.76, now); // Bell inharmonicity
 
-      gain.gain.setValueAtTime(0.08, now);
+      gain.gain.setValueAtTime(0.16, now);
       gain.gain.exponentialRampToValueAtTime(0.0001, now + 3.2);
 
       osc1.connect(gain);
       osc2.connect(gain);
-      gain.connect(this.masterGain);
+      gain.connect(this.soundscapeGain);
 
       osc1.start(now);
       osc2.start(now);
@@ -826,7 +828,7 @@
     }
 
     playFluteNote(freq, startTime, duration) {
-      if (!this.ctx || this.ctx.state !== "running") return;
+      if (!this.ctx || !this.soundscapeGain || this.ctx.state !== "running") return;
       const osc = this.ctx.createOscillator();
       const gain = this.ctx.createGain();
       const filter = this.ctx.createBiquadFilter();
@@ -850,13 +852,13 @@
 
       // Envelope: gentle breath attack and soft release
       gain.gain.setValueAtTime(0.001, startTime);
-      gain.gain.linearRampToValueAtTime(0.075, startTime + 0.12);
-      gain.gain.setValueAtTime(0.07, startTime + duration - 0.15);
+      gain.gain.linearRampToValueAtTime(0.18, startTime + 0.12);
+      gain.gain.linearRampToValueAtTime(0.165, startTime + duration - 0.15);
       gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
 
       osc.connect(filter);
       filter.connect(gain);
-      gain.connect(this.masterGain);
+      gain.connect(this.soundscapeGain);
 
       osc.start(startTime);
       osc.stop(startTime + duration);
@@ -888,6 +890,7 @@
     }
 
     async play() {
+      if (this.isPlaying) return;
       if (this.audioElement.hasAttribute('src')) {
         try {
           await this.audioElement.play();
@@ -900,6 +903,12 @@
       this.init();
       if (!this.ctx) throw new Error('Web Audio is unavailable');
       if (this.ctx.state !== 'running') await this.ctx.resume();
+      if (this.ctx.state !== 'running') throw new Error('Audio playback is waiting for interaction');
+      if (this.soundscapeGain) this.soundscapeGain.disconnect();
+      this.soundscapeGain = this.ctx.createGain();
+      this.soundscapeGain.gain.setValueAtTime(0.001, this.ctx.currentTime);
+      this.soundscapeGain.gain.linearRampToValueAtTime(1, this.ctx.currentTime + 0.45);
+      this.soundscapeGain.connect(this.masterGain);
       this.isPlaying = true;
       this.startDrone();
       this.playNextPhrase();
@@ -915,7 +924,19 @@
         gain.disconnect();
       });
       this.droneOscillators = [];
+      if (this.soundscapeGain) {
+        this.soundscapeGain.disconnect();
+        this.soundscapeGain = null;
+      }
       if (this.ctx && this.ctx.state === 'running') this.ctx.suspend().catch(() => { });
+    }
+
+    stop() {
+      this.pause();
+      this.phraseIndex = 0;
+      if (this.audioElement.hasAttribute('src')) {
+        this.audioElement.currentTime = 0;
+      }
     }
   }
 
@@ -928,6 +949,7 @@
     const revealStatus = byId('invitation-opening-status');
     const music = byId('music-floating-btn');
     const quickPause = byId('quick-pause');
+    const quickStop = byId('quick-stop');
     const label = byId('music-tooltip');
 
     reveal.addEventListener('click', () => {
@@ -957,42 +979,92 @@
       revealStatus.textContent = '';
     });
 
+    let hasActiveSession = false;
+    let isTogglingMusic = false;
+
+    function syncCompactPair(toggleBtn, stopBtn, showContainer, containerEl) {
+      if (containerEl) containerEl.hidden = !showContainer;
+      if (toggleBtn) {
+        const actionLabel = audio.isPlaying ? 'Pause music' : 'Play music';
+        toggleBtn.setAttribute('aria-pressed', String(audio.isPlaying));
+        toggleBtn.setAttribute('aria-label', actionLabel);
+        toggleBtn.title = actionLabel;
+        const use = toggleBtn.querySelector('use');
+        if (use) use.setAttribute('href', audio.isPlaying ? '#icon-pause' : '#icon-play');
+      }
+      if (stopBtn) {
+        stopBtn.hidden = !(audio.isPlaying || hasActiveSession);
+      }
+    }
+
     function syncMusic() {
       music.setAttribute('aria-pressed', String(audio.isPlaying));
       label.textContent = audio.isPlaying ? 'Pause music' : 'Play music';
-      quickPause.hidden = !audio.isPlaying;
+      syncCompactPair(quickPause, quickStop, true, byId('quick-music-controls'));
+      const entrance = byId('wedding-entrance');
+      const entranceOpen = Boolean(entrance && entrance.dataset.state !== 'closed');
+      syncCompactPair(
+        byId('entrance-music-toggle'),
+        byId('entrance-music-stop'),
+        audio.isPlaying || (hasActiveSession && entranceOpen),
+        byId('entrance-music-controls')
+      );
     }
 
-    async function toggleMusic() {
-      if (audio.isPlaying) {
-        audio.pause();
+    async function startMusic() {
+      if (audio.isPlaying || isTogglingMusic) {
         syncMusic();
         return;
       }
+      isTogglingMusic = true;
       music.disabled = true;
       try {
         await audio.play();
         if (document.hidden) audio.pause();
+        else hasActiveSession = true;
         byId('music-status').textContent = '';
       } catch {
         byId('music-status').textContent = 'Music could not start on this device.';
       } finally {
+        isTogglingMusic = false;
         music.disabled = false;
         syncMusic();
       }
     }
 
+    async function toggleMusic() {
+      if (isTogglingMusic) return;
+      if (audio.isPlaying) {
+        audio.pause();
+        syncMusic();
+        return;
+      }
+      await startMusic();
+    }
+
+    function stopMusic() {
+      if (isTogglingMusic) return;
+      audio.stop();
+      hasActiveSession = false;
+      syncMusic();
+    }
+
     music.addEventListener('click', toggleMusic);
-    quickPause.addEventListener('click', () => {
-      toggleMusic();
-      document.querySelector('[data-dialog="invitation-dialog"]').focus({ preventScroll: true });
+    quickPause.addEventListener('click', toggleMusic);
+    quickStop.addEventListener('click', stopMusic);
+    document.addEventListener('click', (event) => {
+      if (event.target.closest('#entrance-music-toggle')) toggleMusic();
+      else if (event.target.closest('#entrance-music-stop')) stopMusic();
     });
+    document.addEventListener('wedding:doors-open', startMusic);
+    document.addEventListener('wedding:entrance-start', syncMusic);
     document.addEventListener('visibilitychange', () => {
       if (document.hidden && audio.isPlaying) {
         audio.pause();
         syncMusic();
       }
     });
+    syncMusic();
 
   }
 

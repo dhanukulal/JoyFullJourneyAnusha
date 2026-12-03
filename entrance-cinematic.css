@@ -23,7 +23,7 @@ html.entrance-active { overflow: hidden; }
 .entrance-door-right { right: 0; transform-origin: right center; }
 .entrance-door::after { position: absolute; top: 0; right: -6px; width: 12px; height: 100%; background: #4e2615 url('assets/entrance/door-left.webp') right center / auto 100%; transform: rotateY(90deg); content: ''; }
 .entrance-door-right::after { right: auto; left: -6px; }
-.entrance-door-shade { position: absolute; inset: 0; background: linear-gradient(90deg, #210b0980, transparent 85%); opacity: .08; pointer-events: none; transition: opacity var(--entrance-doors-duration) ease; }
+.entrance-door-shade { position: absolute; inset: 0; background: linear-gradient(270deg, #210b0980, transparent 85%); opacity: .08; pointer-events: none; transition: opacity var(--entrance-doors-duration) ease; }
 .entrance-door-right .entrance-door-shade { transform: scaleX(-1); }
 .entrance-frame-art { position: absolute; z-index: 6; inset: 0 0 5%; width: 100%; height: 95%; max-width: none; pointer-events: none; }
 .entrance-garland-art { position: absolute; z-index: 7; top: -1%; left: 0; width: 100%; height: 72%; max-width: none; pointer-events: none; }
@@ -34,6 +34,43 @@ html.entrance-active { overflow: hidden; }
 .entrance-close svg { width: 1rem; height: 1rem; }
 .entrance-skip:hover, .entrance-close:hover { background: #fff8e9; }
 .entrance-close:disabled { opacity: .7; }
+.entrance-music-controls {
+  position: absolute;
+  z-index: 12;
+  right: max(.75rem, env(safe-area-inset-right));
+  bottom: max(.75rem, env(safe-area-inset-bottom));
+  display: inline-flex;
+  align-items: center;
+  gap: .15rem;
+  padding: .15rem;
+  border: 1px solid #fff3d640;
+  border-radius: 999px;
+  background: #2417115e;
+  backdrop-filter: blur(4px);
+  opacity: .58;
+  transition: opacity .2s ease, background-color .2s ease;
+}
+.entrance-music-controls[hidden] { display: none; }
+.entrance-music-controls:hover, .entrance-music-controls:focus-within { opacity: 1; background: #241711a6; }
+.entrance-music-controls:has(.entrance-music-toggle[aria-pressed='false']) { opacity: .42; }
+.entrance-music-controls:has(.entrance-music-toggle[aria-pressed='false']):hover,
+.entrance-music-controls:has(.entrance-music-toggle[aria-pressed='false']):focus-within { opacity: 1; }
+.entrance-music-toggle, .entrance-music-stop {
+  display: grid;
+  width: 1.65rem;
+  height: 1.65rem;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #fff3d6d9;
+  cursor: pointer;
+  transition: background-color .2s ease, color .2s ease;
+}
+.entrance-music-toggle[hidden], .entrance-music-stop[hidden] { display: none; }
+.entrance-music-toggle svg, .entrance-music-stop svg { width: .85rem; height: .85rem; }
+.entrance-music-toggle:hover, .entrance-music-stop:hover { background: #fff3d624; color: #fff8e9; }
 .entrance-door-trigger { position: absolute; z-index: 9; inset: 25% 14% 18%; display: flex; flex-direction: column; align-items: center; justify-content: space-between; border: 0; padding: 0; background: transparent; color: #fff3d6; text-align: center; text-shadow: 0 2px 6px #210900; transition: opacity 250ms ease; }
 .entrance-greeting { display: grid; gap: .8rem; }
 .entrance-greeting-lead { font: 400 clamp(1rem, 2.1dvh, 1.3rem)/1.4 var(--serif); }
@@ -70,8 +107,8 @@ html.entrance-active { overflow: hidden; }
 .entrance-card-button:focus-visible { outline-color: #743822; }
 .entrance-replay { display: block; margin: 1rem auto 0; border: 0; background: transparent; color: var(--rust); font: 400 .875rem/1.5 var(--sans); text-decoration: underline; text-underline-offset: .25em; padding: .5rem; }
 .entrance-asset-status { position: absolute; z-index: 13; top: 13%; left: 18%; right: 18%; color: #5e352b; font: 1rem/1.4 var(--sans); text-align: center; }
-.wedding-entrance:is([data-state='opening'], [data-state='opened'], [data-state='invitationOpening']) .entrance-door-left { transform: rotateY(-73deg); }
-.wedding-entrance:is([data-state='opening'], [data-state='opened'], [data-state='invitationOpening']) .entrance-door-right { transform: rotateY(73deg); }
+.wedding-entrance:is([data-state='opening'], [data-state='opened'], [data-state='invitationOpening']) .entrance-door-left { transform: rotateY(75deg); }
+.wedding-entrance:is([data-state='opening'], [data-state='opened'], [data-state='invitationOpening']) .entrance-door-right { transform: rotateY(-75deg); }
 .wedding-entrance:is([data-state='opening'], [data-state='opened'], [data-state='invitationOpening']) .entrance-door-shade { opacity: .7; }
 .wedding-entrance:is([data-state='opening'], [data-state='opened'], [data-state='invitationOpening']) .entrance-scene-halo { opacity: 1; }
 .wedding-entrance:not([data-state='closed']) .entrance-door-trigger { opacity: 0; pointer-events: none; }

@@ -15,7 +15,8 @@
   <meta property="og:site_name" content="Anusha &amp; Rakshith's Wedding">
   <meta property="og:locale" content="en_IN">
   <meta property="og:image" content="https://dhanukulal.github.io/JoyFullJourneyAnusha/assets/wedding-share.jpg">
-  <meta property="og:image:secure_url" content="https://dhanukulal.github.io/JoyFullJourneyAnusha/assets/wedding-share.jpg">
+  <meta property="og:image:secure_url"
+    content="https://dhanukulal.github.io/JoyFullJourneyAnusha/assets/wedding-share.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1122">
   <meta property="og:image:height" content="1402">
@@ -28,15 +29,15 @@
   <title>Anusha &amp; Rakshith | Wedding Invitation</title>
   <link rel="icon" href="assets/anusha-rakshith-welcome-v2.webp" type="image/webp">
   <link rel="preload" href="assets/cormorant-regular.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=5.3">
-  <link rel="stylesheet" href="entrance-cinematic.css?v=4.6">
+  <link rel="stylesheet" href="styles.css?v=6.0">
+  <link rel="stylesheet" href="entrance-cinematic.css?v=4.9">
   <link rel="preload" href="assets/entrance/door-left.webp" as="image" type="image/webp">
   <link rel="preload" href="assets/entrance/scene.webp" as="image" type="image/webp">
-  <script src="entrance-cinematic.js?v=4.6" defer></script>
-  <script src="app.js?v=5.3" defer></script>
+  <script src="entrance-cinematic.js?v=4.7" defer></script>
+  <script src="app.js?v=5.6" defer></script>
 </head>
 
-<body>
+<body id="top">
   <a class="skip-link" href="#main-content">Skip to main content</a>
   <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="icon-flower" viewBox="0 0 48 48">
@@ -60,6 +61,55 @@
       <path d="M9 17V6l11-3v11M9 10l11-3" />
       <ellipse cx="6" cy="17.5" rx="3" ry="2.5" />
       <ellipse cx="17" cy="14.5" rx="3" ry="2.5" />
+    </symbol>
+    <symbol id="icon-pause" viewBox="0 0 24 24">
+      <rect x="6.5" y="5" width="3.5" height="14" rx="1.2" fill="currentColor" stroke="none" />
+      <rect x="14" y="5" width="3.5" height="14" rx="1.2" fill="currentColor" stroke="none" />
+    </symbol>
+    <symbol id="icon-play" viewBox="0 0 24 24">
+      <path d="M7.5 5.2a.8.8 0 0 1 1.22-.68l10.2 6.8a.8.8 0 0 1 0 1.36l-10.2 6.8a.8.8 0 0 1-1.22-.68V5.2Z"
+        fill="currentColor" stroke="none" />
+    </symbol>
+    <symbol id="icon-stop" viewBox="0 0 24 24">
+      <rect x="6" y="6" width="12" height="12" rx="1.6" fill="currentColor" stroke="none" />
+    </symbol>
+    <symbol id="icon-user" viewBox="0 0 24 24">
+      <circle cx="12" cy="8" r="4" fill="currentColor" stroke="none" />
+      <path d="M4.5 20.5c0-3.6 3.35-6 7.5-6s7.5 2.4 7.5 6" fill="currentColor" stroke="none" />
+    </symbol>
+    <symbol id="icon-calendar-check" viewBox="0 0 24 24">
+      <rect x="3" y="4.5" width="18" height="16" rx="2.2" />
+      <path d="M3 9.5h18M8 2.5v3.5M16 2.5v3.5m-6.5 8 1.8 1.8 3.6-3.8" />
+    </symbol>
+    <symbol id="icon-note" viewBox="0 0 24 24">
+      <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v9a2.5 2.5 0 0 1-2.5 2.5H9l-4.5 3.5V17A2.5 2.5 0 0 1 4 14.5v-9Z" />
+      <path d="M8 8.5h8M8 12h5.5" />
+    </symbol>
+    <symbol id="icon-mail-filled" viewBox="0 0 24 24">
+      <path d="M3.5 6.5A2 2 0 0 1 5.5 4.5h13a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-11Z" fill="currentColor" stroke="none" />
+      <path d="m4.5 7 7.5 5.2L19.5 7" fill="none" stroke="#fffaf0" stroke-width="1.8" />
+    </symbol>
+    <symbol id="icon-send" viewBox="0 0 24 24">
+      <path d="M21 3 10 14M21 3l-6.5 18-3.8-7.7L3 9.5 21 3Z" fill="currentColor" stroke="none" />
+    </symbol>
+    <symbol id="icon-refresh" viewBox="0 0 24 24">
+      <path d="M20 11a8 8 0 0 0-14.5-4.5M4 4v4.5h4.5M4 13a8 8 0 0 0 14.5 4.5M20 20v-4.5h-4.5" />
+    </symbol>
+    <symbol id="icon-pencil" viewBox="0 0 24 24">
+      <path d="m16.8 3.6 3.6 3.6-11.2 11.2-4.4.8.8-4.4L16.8 3.6Z" fill="currentColor" stroke="none" />
+      <path d="m14.2 6.2 3.6 3.6" stroke="#fffaf0" stroke-width="1.5" />
+    </symbol>
+    <symbol id="botanical-sprig" viewBox="0 0 140 140">
+      <path d="M22 126C28 90 52 52 108 18" fill="none" stroke="#4f6535" stroke-width="2" stroke-linecap="round" />
+      <path d="M24 114c-14-12-16-28-4-34 10 8 12 22 4 34Z" fill="#5e7740" stroke="#394d23" stroke-width=".8" />
+      <path d="M29 97c14-4 24 4 22 16-11 2-20-5-22-16Z" fill="#465c2e" stroke="#31421e" stroke-width=".8" />
+      <path d="M36 86c-15-10-18-26-7-34 11 8 14 22 7 34Z" fill="#6f874f" stroke="#3d5226" stroke-width=".8" />
+      <path d="M46 71c15-6 26 1 25 14-12 3-22-3-25-14Z" fill="#566f39" stroke="#384c23" stroke-width=".8" />
+      <path d="M55 58c-13-11-14-27-3-34 10 9 11 23 3 34Z" fill="#7c945a" stroke="#465b2d" stroke-width=".8" />
+      <path d="M68 46c15-7 27-2 27 11-12 4-23-1-27-11Z" fill="#485f30" stroke="#31421e" stroke-width=".8" />
+      <path d="M78 35c-11-13-9-27 3-31 8 10 7 22-3 31Z" fill="#678048" stroke="#3d5226" stroke-width=".8" />
+      <path d="M93 26c14-7 27-3 28 9-12 5-23 1-28-9Z" fill="#778f56" stroke="#465b2d" stroke-width=".8" />
+      <path d="M104 20c8-11 20-13 28-5-5 10-16 12-28 5Z" fill="#5d763f" stroke="#384c23" stroke-width=".8" />
     </symbol>
     <symbol id="icon-menu" viewBox="0 0 24 24">
       <path d="M4 7h16M4 12h16M4 17h16" />
@@ -163,13 +213,27 @@
               <path d="M5 6a5 5 0 0 1 10-1" />
             </svg><span data-entrance-tap>Open</span></span>
         </button>
+        <div class="entrance-music-controls" id="entrance-music-controls" hidden>
+          <button class="entrance-music-toggle" id="entrance-music-toggle" type="button" aria-label="Pause music"
+            title="Pause music" aria-pressed="false">
+            <svg class="icon" aria-hidden="true">
+              <use href="#icon-pause"></use>
+            </svg>
+          </button>
+          <button class="entrance-music-stop" id="entrance-music-stop" type="button" aria-label="Stop music"
+            title="Stop music" hidden>
+            <svg class="icon" aria-hidden="true">
+              <use href="#icon-stop"></use>
+            </svg>
+          </button>
+        </div>
         <p class="entrance-asset-status" role="status" hidden></p>
       </div>
     </div>
     <p class="visually-hidden" id="entrance-status" role="status" aria-live="polite">Open the wedding doors, or skip the
       intro.</p>
   </dialog>
-  <header class="site-header" id="top">
+  <header class="site-header" id="site-header">
     <div class="header-inner wrap">
       <a class="wordmark" href="#top" aria-label="Anusha and Rakshith, home">A<span>&amp;</span>R</a>
       <button class="icon-button menu-toggle" id="menu-toggle" type="button" aria-controls="site-nav"
@@ -316,12 +380,15 @@
         <div class="invitation-section-header details-heading">
           <div class="details-crest" aria-hidden="true">
             <span class="schedule-gold-rule"></span>
-            <svg viewBox="0 0 24 24"><use href="#icon-heart" /></svg>
+            <svg viewBox="0 0 24 24">
+              <use href="#icon-heart" />
+            </svg>
             <span class="schedule-gold-rule"></span>
           </div>
           <h2 id="details-title">Wedding Details</h2>
           <p class="invitation-section-sub">Ceremony schedule, sacred venue, and host information</p>
-          <div class="schedule-divider" aria-hidden="true"><span class="schedule-gold-rule"></span><span class="schedule-diamonds">❖</span><span class="schedule-gold-rule"></span></div>
+          <div class="schedule-divider" aria-hidden="true"><span class="schedule-gold-rule"></span><span
+              class="schedule-diamonds">❖</span><span class="schedule-gold-rule"></span></div>
         </div>
 
         <div class="wedding-details-panel">
@@ -337,11 +404,16 @@
               <span class="detail-tile-tag">Auspicious Date</span>
             </div>
             <div class="detail-tile-divider" aria-hidden="true"><span>❖</span></div>
-            <h3 class="detail-tile-title detail-date-title" id="detail-date-title"><span class="detail-date-day">Sunday</span> <span class="detail-date-main">10 January</span> <span class="detail-date-year">2027</span></h3>
-            <p class="detail-tile-meta">Ceremony at <time id="wedding-start" datetime="2027-01-10T12:10:00+05:30">12:10 PM
+            <h3 class="detail-tile-title detail-date-title" id="detail-date-title"><span
+                class="detail-date-day">Sunday</span> <span class="detail-date-main">10 January</span> <span
+                class="detail-date-year">2027</span></h3>
+            <p class="detail-tile-meta">Ceremony at <time id="wedding-start" datetime="2027-01-10T12:10:00+05:30">12:10
+                PM
                 IST</time></p>
             <a class="detail-tile-link" href="#schedule">
-              <svg class="icon" aria-hidden="true"><use href="#icon-clock" /></svg>
+              <svg class="icon" aria-hidden="true">
+                <use href="#icon-clock" />
+              </svg>
               <span>Wedding schedule</span>
             </a>
           </article>
@@ -388,7 +460,8 @@
               <span class="detail-tile-tag">Warmest Hosts</span>
             </div>
             <div class="detail-tile-divider" aria-hidden="true"><span>❖</span></div>
-            <h3 class="detail-tile-title" id="detail-hosts-title"><span>Mrs. Amita</span> <span class="detail-hosts-and">&amp;</span> <span>Mr. Anand Kottari</span></h3>
+            <h3 class="detail-tile-title" id="detail-hosts-title"><span>Mrs. Amitha</span> <span
+                class="detail-hosts-and">&amp;</span> <span>Mr. Anand Kottari</span></h3>
             <p class="detail-tile-meta">Mardoli, Panemangaluru</p>
             <div class="detail-tile-contacts">
               <a class="contact-pill contact-number" href="tel:+919164909144" aria-label="Call 91649 09144">
@@ -411,10 +484,16 @@
 
     <section class="section schedule-section" id="schedule" aria-labelledby="schedule-title">
       <div class="wrap schedule-wrap">
-        <img class="schedule-roses schedule-roses-top" src="assets/schedule-roses.webp" width="760" height="760" alt="" loading="lazy" decoding="async">
-        <img class="schedule-roses schedule-roses-bottom" src="assets/schedule-roses.webp" width="760" height="760" alt="" loading="lazy" decoding="async">
-        <svg class="schedule-leaves schedule-leaves-top" viewBox="0 0 160 220" aria-hidden="true"><use href="#schedule-leaf-spray" /></svg>
-        <svg class="schedule-leaves schedule-leaves-bottom" viewBox="0 0 160 220" aria-hidden="true"><use href="#schedule-leaf-spray" /></svg>
+        <img class="schedule-roses schedule-roses-top" src="assets/schedule-roses.webp" width="760" height="760" alt=""
+          loading="lazy" decoding="async">
+        <img class="schedule-roses schedule-roses-bottom" src="assets/schedule-roses.webp" width="760" height="760"
+          alt="" loading="lazy" decoding="async">
+        <svg class="schedule-leaves schedule-leaves-top" viewBox="0 0 160 220" aria-hidden="true">
+          <use href="#schedule-leaf-spray" />
+        </svg>
+        <svg class="schedule-leaves schedule-leaves-bottom" viewBox="0 0 160 220" aria-hidden="true">
+          <use href="#schedule-leaf-spray" />
+        </svg>
 
         <div class="schedule-heading">
           <div class="schedule-crest" aria-hidden="true">
@@ -422,41 +501,55 @@
             <svg class="schedule-rings" viewBox="0 0 180 140">
               <defs>
                 <linearGradient id="schedule-gold" x1="0" y1="0" x2="1" y2="1">
-                  <stop stop-color="#88500c" /><stop offset=".23" stop-color="#ffe4a0" />
-                  <stop offset=".48" stop-color="#bd7e18" /><stop offset=".72" stop-color="#f6cf70" /><stop offset="1" stop-color="#9e650d" />
+                  <stop stop-color="#88500c" />
+                  <stop offset=".23" stop-color="#ffe4a0" />
+                  <stop offset=".48" stop-color="#bd7e18" />
+                  <stop offset=".72" stop-color="#f6cf70" />
+                  <stop offset="1" stop-color="#9e650d" />
                 </linearGradient>
                 <linearGradient id="schedule-bell-gold">
-                  <stop stop-color="#a8670e" /><stop offset=".28" stop-color="#f7d87d" />
-                  <stop offset=".48" stop-color="#fff0bc" /><stop offset=".72" stop-color="#d69b30" /><stop offset="1" stop-color="#97600b" />
+                  <stop stop-color="#a8670e" />
+                  <stop offset=".28" stop-color="#f7d87d" />
+                  <stop offset=".48" stop-color="#fff0bc" />
+                  <stop offset=".72" stop-color="#d69b30" />
+                  <stop offset="1" stop-color="#97600b" />
                 </linearGradient>
                 <symbol id="schedule-leaf-spray" viewBox="0 0 160 220">
                   <g fill="currentColor">
                     <path d="M143 217C121 155 108 85 46 16" fill="none" stroke="currentColor" stroke-width="2" />
-                    <path d="M66 41C27 47 7 23 4 6c34 0 55 14 62 35ZM82 61C62 35 72 12 82 1c17 27 16 45 0 60ZM95 82C63 91 40 77 27 61c32-9 55-4 68 21ZM111 112C95 84 106 57 121 41c12 34 10 55-10 71ZM120 139C90 142 68 126 59 108c32-3 53 10 61 31ZM132 172C122 145 137 120 154 108c5 31-3 51-22 64ZM144 211C114 206 97 185 96 165c29 5 45 22 48 46Z" />
+                    <path
+                      d="M66 41C27 47 7 23 4 6c34 0 55 14 62 35ZM82 61C62 35 72 12 82 1c17 27 16 45 0 60ZM95 82C63 91 40 77 27 61c32-9 55-4 68 21ZM111 112C95 84 106 57 121 41c12 34 10 55-10 71ZM120 139C90 142 68 126 59 108c32-3 53 10 61 31ZM132 172C122 145 137 120 154 108c5 31-3 51-22 64ZM144 211C114 206 97 185 96 165c29 5 45 22 48 46Z" />
                   </g>
                 </symbol>
                 <g id="schedule-bell">
                   <path d="M-7-24c0-11 14-11 14 0" fill="none" stroke="#ac731b" stroke-width="4" />
-                  <path d="M-23 4c0-21 8-32 23-32S23-17 23 4c0 17 5 24 12 32h-70c7-8 12-15 12-32Z" fill="url(#schedule-bell-gold)" stroke="#a56c14" stroke-width="1.5" />
-                  <path d="M-16 2c0-11 3-20 8-23" fill="none" stroke="#fff3cb" stroke-width="3" stroke-linecap="round" />
+                  <path d="M-23 4c0-21 8-32 23-32S23-17 23 4c0 17 5 24 12 32h-70c7-8 12-15 12-32Z"
+                    fill="url(#schedule-bell-gold)" stroke="#a56c14" stroke-width="1.5" />
+                  <path d="M-16 2c0-11 3-20 8-23" fill="none" stroke="#fff3cb" stroke-width="3"
+                    stroke-linecap="round" />
                   <ellipse cy="36" rx="35" ry="10" fill="#ad731c" stroke="#f6d57d" stroke-width="3" />
                   <circle cy="38" r="8" fill="url(#schedule-bell-gold)" stroke="#a56c14" />
                 </g>
               </defs>
-              <path d="M89 33C83 26 70 18 74 10c4-8 14-5 15 2 3-8 14-9 17-1 3 8-9 17-17 22Z" fill="url(#schedule-gold)" />
+              <path d="M89 33C83 26 70 18 74 10c4-8 14-5 15 2 3-8 14-9 17-1 3 8-9 17-17 22Z"
+                fill="url(#schedule-gold)" />
               <g fill="none" stroke="url(#schedule-gold)" stroke-width="9">
-                <circle cx="58" cy="84" r="46" /><circle cx="122" cy="84" r="46" />
+                <circle cx="58" cy="84" r="46" />
+                <circle cx="122" cy="84" r="46" />
                 <path d="M96 58a46 46 0 0 1 0 52" />
               </g>
               <g fill="none" stroke="#fff0b8" stroke-width="1.5" opacity=".85">
-                <circle cx="58" cy="84" r="49" /><circle cx="122" cy="84" r="49" />
+                <circle cx="58" cy="84" r="49" />
+                <circle cx="122" cy="84" r="49" />
               </g>
             </svg>
             <span class="schedule-gold-rule"></span>
           </div>
           <h2 id="schedule-title">Wedding Schedule</h2>
-          <p class="schedule-date"><time datetime="2027-01-10">Sunday, 10 January 2027</time><span class="schedule-date-dot" aria-hidden="true"> · </span><span>Indian Standard Time</span></p>
-          <div class="schedule-divider" aria-hidden="true"><span class="schedule-gold-rule"></span><span class="schedule-diamonds">❖</span><span class="schedule-gold-rule"></span></div>
+          <p class="schedule-date"><time datetime="2027-01-10">Sunday, 10 January 2027</time><span
+              class="schedule-date-dot" aria-hidden="true"> · </span><span>Indian Standard Time</span></p>
+          <div class="schedule-divider" aria-hidden="true"><span class="schedule-gold-rule"></span><span
+              class="schedule-diamonds">❖</span><span class="schedule-gold-rule"></span></div>
         </div>
 
         <ol class="schedule-events" role="list">
@@ -466,7 +559,8 @@
                 <circle cx="70" cy="70" r="68" fill="#fbe8b7" />
                 <circle cx="70" cy="70" r="47" fill="#fff9e9" stroke="#28471d" stroke-width="4" />
                 <g stroke="#28471d" stroke-width="2.5" stroke-linecap="round">
-                  <path d="M70 29v6m0 70v6M29 70h6m70 0h6M49.5 34.5l2 3.5m37 64 2 3.5M34.5 49.5l3.5 2m64 37 3.5 2M34.5 90.5l3.5-2m64-37 3.5-2M49.5 105.5l2-3.5m37-64 2-3.5" />
+                  <path
+                    d="M70 29v6m0 70v6M29 70h6m70 0h6M49.5 34.5l2 3.5m37 64 2 3.5M34.5 49.5l3.5 2m64 37 3.5 2M34.5 90.5l3.5-2m64-37 3.5-2M49.5 105.5l2-3.5m37-64 2-3.5" />
                   <path d="M70 105V70L51 81" stroke-width="5" />
                 </g>
                 <circle cx="70" cy="70" r="4.5" fill="#28471d" />
@@ -485,13 +579,16 @@
               <svg class="schedule-event-art schedule-bells" viewBox="0 0 220 140" aria-hidden="true">
                 <g fill="#6d8243" stroke="#4c642b" stroke-width="1">
                   <path d="M70 119C40 110 26 88 19 49m131 70c30-9 44-31 51-70" fill="none" stroke-width="2" />
-                  <path id="schedule-bell-leaves" d="M22 64C9 59 5 48 7 42c12 4 16 13 15 22Zm8 21C14 83 7 74 8 67c13 1 21 9 22 18Zm13 17C27 106 17 99 14 92c14-3 23 2 29 10ZM24 70c-3-15 3-24 11-28 3 12-1 22-11 28Zm12 23c-3-15 4-25 12-28 2 13-3 22-12 28Zm18 17c-1-15 7-22 15-24-1 13-7 21-15 24Z" />
+                  <path id="schedule-bell-leaves"
+                    d="M22 64C9 59 5 48 7 42c12 4 16 13 15 22Zm8 21C14 83 7 74 8 67c13 1 21 9 22 18Zm13 17C27 106 17 99 14 92c14-3 23 2 29 10ZM24 70c-3-15 3-24 11-28 3 12-1 22-11 28Zm12 23c-3-15 4-25 12-28 2 13-3 22-12 28Zm18 17c-1-15 7-22 15-24-1 13-7 21-15 24Z" />
                   <use href="#schedule-bell-leaves" transform="translate(220 0) scale(-1 1)" />
                 </g>
                 <use href="#schedule-bell" transform="translate(78 82) rotate(24)" />
                 <use href="#schedule-bell" transform="translate(142 82) rotate(-24)" />
                 <g fill="#4d6428" stroke="#b7b66d" stroke-width="1.5">
-                  <path d="M109 29C80-7 52 9 65 29c9 13 29 6 44 0ZM100 27C82 9 69 12 73 23c4 7 16 7 27 4Zm11 2c29-36 57-20 44 0-9 13-29 6-44 0Zm9-2c18-18 31-15 27-4-4 7-16 7-27 4Z" fill-rule="evenodd" />
+                  <path
+                    d="M109 29C80-7 52 9 65 29c9 13 29 6 44 0ZM100 27C82 9 69 12 73 23c4 7 16 7 27 4Zm11 2c29-36 57-20 44 0-9 13-29 6-44 0Zm9-2c18-18 31-15 27-4-4 7-16 7-27 4Z"
+                    fill-rule="evenodd" />
                   <path d="m107 31-22 30 17-4 8-21 8 21 17 4-22-30Z" />
                 </g>
                 <circle cx="110" cy="29" r="9" fill="url(#schedule-bell-gold)" stroke="#8c661b" />
@@ -508,8 +605,7 @@
 
         <div class="schedule-btn-wrap">
           <span class="schedule-gold-rule" aria-hidden="true"></span>
-          <button class="button schedule-cal-btn" type="button"
-            data-dialog="calendar-dialog">
+          <button class="button schedule-cal-btn" type="button" data-dialog="calendar-dialog">
             <svg class="icon" aria-hidden="true">
               <use href="#icon-calendar" />
               <path d="M7 13h2m2 0h2m2 0h2M7 16h2m2 0h2m2 0h2" />
@@ -520,7 +616,8 @@
         </div>
         <svg class="schedule-footer-ornament" viewBox="0 0 360 44" aria-hidden="true">
           <g fill="none" stroke="url(#schedule-gold)" stroke-width="2" stroke-linecap="round">
-            <path id="schedule-scroll" d="M6 23h101c21 0 23 12 36 12 14 0 17-16 7-17-8-1-9 8-2 8m-41-3c12 0 19-13 29-13 9 0 12 8 19 8m-25-3c8-4 15 1 18 6" />
+            <path id="schedule-scroll"
+              d="M6 23h101c21 0 23 12 36 12 14 0 17-16 7-17-8-1-9 8-2 8m-41-3c12 0 19-13 29-13 9 0 12 8 19 8m-25-3c8-4 15 1 18 6" />
             <use href="#schedule-scroll" transform="translate(360) scale(-1 1)" />
           </g>
           <path d="M180 39c-8-8-20-17-17-26 3-9 14-8 17 0 3-8 14-9 17 0 3 9-9 18-17 26Z" fill="url(#schedule-gold)" />
@@ -733,41 +830,76 @@
     <section class="section rsvp-section" id="rsvp" aria-labelledby="rsvp-title">
       <div class="wrap rsvp-wrap-compact">
         <div class="invitation-section-header details-heading">
-          <div class="details-crest" aria-hidden="true"><span class="schedule-gold-rule"></span><svg viewBox="0 0 24 24"><use href="#icon-heart" /></svg><span class="schedule-gold-rule"></span></div>
+          <div class="details-crest" aria-hidden="true"><span class="schedule-gold-rule"></span><svg
+              viewBox="0 0 24 24">
+              <use href="#icon-heart"></use>
+            </svg><span class="schedule-gold-rule"></span></div>
           <h2 id="rsvp-title">Will You Join Us?</h2>
           <p class="invitation-section-sub">Please confirm your presence so we can warmly prepare for you</p>
         </div>
 
         <div class="rsvp-card-elevated">
+          <svg class="card-sprig card-sprig-tl" aria-hidden="true">
+            <use href="#botanical-sprig"></use>
+          </svg>
           <form id="rsvp-form" aria-describedby="rsvp-note">
             <div class="rsvp-form-grid">
-              <div class="field">
-                <label for="rsvp-name">Your Full Name</label>
-                <input id="rsvp-name" autocomplete="name" maxlength="80" placeholder="e.g. Anand &amp; family" required>
+              <div class="rsvp-col-left">
+                <div class="field">
+                  <label for="rsvp-name">
+                    <svg class="field-icon" aria-hidden="true">
+                      <use href="#icon-user"></use>
+                    </svg>
+                    <span>Your Full Name</span>
+                  </label>
+                  <input id="rsvp-name" autocomplete="name" maxlength="80" placeholder="e.g. Anand &amp; family" required>
+                </div>
+
+                <fieldset class="attendance-field">
+                  <legend>
+                    <svg class="field-icon" aria-hidden="true">
+                      <use href="#icon-calendar-check"></use>
+                    </svg>
+                    <span>Will you attend the ceremony?</span>
+                  </legend>
+                  <div class="choice-row">
+                    <label><input type="radio" name="attendance" value="yes" required><span>Yes, gladly attend</span></label>
+                    <label><input type="radio" name="attendance" value="no" required><span>Regretfully unable</span></label>
+                  </div>
+                </fieldset>
+
+                <div id="party-details" class="field" hidden>
+                  <label for="rsvp-count">Total guests attending (including you)</label>
+                  <input id="rsvp-count" type="number" min="1" step="1" value="1" required disabled>
+                </div>
               </div>
 
-              <fieldset class="attendance-field">
-                <legend>Will you attend the ceremony?</legend>
-                <div class="choice-row">
-                  <label><input type="radio" name="attendance" value="yes" required> Yes, joyfully attending</label>
-                  <label><input type="radio" name="attendance" value="no" required> Regretfully unable</label>
+              <div class="rsvp-col-right">
+                <div class="field field-tall">
+                  <label for="rsvp-note-input">
+                    <svg class="field-icon" aria-hidden="true">
+                      <use href="#icon-note"></use>
+                    </svg>
+                    <span>Personal note or blessing <em>(optional)</em></span>
+                  </label>
+                  <div class="textarea-wrap">
+                    <textarea id="rsvp-note-input" rows="4" maxlength="400"
+                      placeholder="A short note with love for the couple..."></textarea>
+                    <svg class="textarea-pencil" aria-hidden="true">
+                      <use href="#icon-pencil"></use>
+                    </svg>
+                  </div>
                 </div>
-              </fieldset>
-            </div>
-
-            <div id="party-details" class="field" hidden>
-              <label for="rsvp-count">Total guests attending (including you)</label>
-              <input id="rsvp-count" type="number" min="1" step="1" value="1" required disabled>
-            </div>
-
-            <div class="field">
-              <label for="rsvp-note-input">Personal note or blessing <span>(optional)</span></label>
-              <textarea id="rsvp-note-input" rows="2" maxlength="400"
-                placeholder="A brief warm wish for the couple..."></textarea>
+              </div>
             </div>
 
             <div class="rsvp-submit-row">
-              <button class="button button-primary" type="submit">Prepare My Reply</button>
+              <button class="button button-primary rsvp-submit-btn" type="submit">
+                <svg class="btn-heart" aria-hidden="true">
+                  <use href="#icon-heart"></use>
+                </svg>
+                <span>Prepare My Reply</span>
+              </button>
               <p class="form-note" id="rsvp-note">Your reply is saved on your device to easily copy and message to the
                 hosts.</p>
             </div>
@@ -788,45 +920,89 @@
       </div>
     </section>
 
-    <section class="section guestbook-section wrap" id="guestbook" aria-labelledby="guestbook-title">
-      <div class="invitation-section-header details-heading">
-        <div class="details-crest" aria-hidden="true"><span class="schedule-gold-rule"></span><svg viewBox="0 0 24 24"><use href="#icon-heart" /></svg><span class="schedule-gold-rule"></span></div>
-        <h2 id="guestbook-title">Guestbook &amp; Wishes</h2>
-        <p class="invitation-section-sub">Leave your heartfelt blessings for Anusha &amp; Rakshith</p>
-      </div>
-
-      <div class="guestbook-unified-panel">
-        <div class="guestbook-write-col">
-          <form class="guestbook-form-compact" id="guestbook-form" aria-describedby="guestbook-note">
-            <div class="field">
-              <label for="guest-name">Your Name</label>
-              <input id="guest-name" autocomplete="name" placeholder="Enter your name" required maxlength="80">
-            </div>
-            <div class="field">
-              <label for="guest-message">Your Blessings &amp; Message</label>
-              <textarea id="guest-message" rows="3" placeholder="Write your warm wishes for the couple..." required
-                maxlength="500"></textarea>
-            </div>
-            <div class="guestbook-actions">
-              <button class="button button-primary" type="submit">Save My Wish</button>
-              <button class="button button-text" type="button" id="wish-prompt" aria-controls="wish-prompt-text">Need
-                inspiration?</button>
-            </div>
-            <p class="wish-prompt" id="wish-prompt-text" aria-live="polite" hidden></p>
-            <p class="form-note" id="guestbook-note">Saved privately in your browser for this celebration.</p>
-            <p id="wish-status" class="form-status" role="status"></p>
-          </form>
+    <section class="section guestbook-section" id="guestbook" aria-labelledby="guestbook-title">
+      <div class="wrap guestbook-wrap-compact">
+        <div class="invitation-section-header details-heading">
+          <div class="details-crest" aria-hidden="true"><span class="schedule-gold-rule"></span><svg viewBox="0 0 24 24">
+              <use href="#icon-heart"></use>
+            </svg><span class="schedule-gold-rule"></span></div>
+          <h2 id="guestbook-title">Guestbook &amp; Wishes</h2>
+          <p class="invitation-section-sub">Leave your heartfelt blessings for Anusha &amp; Rakshith</p>
         </div>
 
-        <div class="guestbook-feed-col">
-          <div class="saved-wishes-heading">
-            <svg class="icon" aria-hidden="true">
-              <use href="#icon-heart"></use>
-            </svg>
-            <h3 id="saved-wishes-title">Warm Blessings</h3>
+        <div class="guestbook-unified-panel">
+          <svg class="card-sprig card-sprig-br" aria-hidden="true">
+            <use href="#botanical-sprig"></use>
+          </svg>
+          <div class="guestbook-write-col">
+            <form class="guestbook-form-compact" id="guestbook-form" aria-describedby="guestbook-note">
+              <div class="field">
+                <label for="guest-name">
+                  <svg class="field-icon" aria-hidden="true">
+                    <use href="#icon-user"></use>
+                  </svg>
+                  <span>Your Name</span>
+                </label>
+                <input id="guest-name" autocomplete="name" placeholder="Enter your name" required maxlength="80">
+              </div>
+              <div class="field">
+                <label for="guest-message">
+                  <svg class="field-icon" aria-hidden="true">
+                    <use href="#icon-mail-filled"></use>
+                  </svg>
+                  <span>Your Blessings &amp; Message</span>
+                </label>
+                <div class="textarea-wrap">
+                  <textarea id="guest-message" rows="3" placeholder="Write your warm wishes for the couple..." required
+                    maxlength="500"></textarea>
+                  <svg class="textarea-pencil" aria-hidden="true">
+                    <use href="#icon-pencil"></use>
+                  </svg>
+                </div>
+              </div>
+              <div class="guestbook-actions">
+                <button class="button button-primary" type="submit">
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#icon-send"></use>
+                  </svg>
+                  <span>Share My Wish</span>
+                </button>
+                <button class="button button-outline guestbook-inspire-btn" type="button" id="wish-prompt"
+                  aria-controls="wish-prompt-text">
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#icon-refresh"></use>
+                  </svg>
+                  <span>Need inspiration?</span>
+                </button>
+              </div>
+              <p class="wish-prompt" id="wish-prompt-text" aria-live="polite" hidden></p>
+              <p class="form-note" id="guestbook-note">Saved privately in your browser for this celebration.</p>
+              <p id="wish-status" class="form-status" role="status"></p>
+            </form>
           </div>
-          <p id="wishes-empty">Your recorded wishes will appear right here.</p>
-          <ul id="wishes-container" class="wishes-list"></ul>
+
+          <div class="guestbook-feed-col">
+            <div class="saved-wishes-heading">
+              <svg class="icon" aria-hidden="true">
+                <use href="#icon-heart"></use>
+              </svg>
+              <h3 id="saved-wishes-title">Warm Blessings</h3>
+            </div>
+            <div id="wishes-empty" class="wishes-empty-flourish">
+              <svg class="empty-heart-swirl" viewBox="0 0 180 56" aria-hidden="true">
+                <path d="M12 34c24 0 38-6 58-2 10 2 18 8 20 14 2-6 10-12 20-14 20-4 34 2 58 2" fill="none"
+                  stroke="#b88936" stroke-width="1.1" stroke-linecap="round" />
+                <path d="M90 48C82 40 71 32 71 21a10 10 0 0 1 19-4.5A10 10 0 0 1 109 21c0 11-11 19-19 27Z" fill="none"
+                  stroke="#a47522" stroke-width="2.1" stroke-linejoin="round" />
+              </svg>
+              <p>Your words make our day even more special.</p>
+              <svg class="empty-wave-swirl" viewBox="0 0 150 18" aria-hidden="true">
+                <path d="M12 10c28-8 50 8 78 2 18-4 34-6 48 0" fill="none" stroke="#b88936" stroke-width="1.15"
+                  stroke-linecap="round" />
+              </svg>
+            </div>
+            <ul id="wishes-container" class="wishes-list"></ul>
+          </div>
         </div>
       </div>
     </section>
@@ -839,10 +1015,10 @@
       </svg>
       <p class="footer-names">Anusha <em>&amp; Rakshith</em></p>
       <p>10 January 2027 &middot; Mangaluru</p>
-      <button class="button button-small button-light keepsake-trigger" type="button" id="keepsake-trigger"
-        data-dialog="keepsake-dialog" hidden>Save a keepsake</button>
       <a href="#top">Back to top</a>
-      <p class="developer-credit">Developed by <a href="https://www.instagram.com/dhanu_kulalzzz?hvrq=MWFqYjYzZ2k4eWhicw==" target="_blank" rel="noopener noreferrer">Dhanush Kulal</a><span> | All rights reserved &copy; 2026</span></p>
+      <p class="developer-credit">Developed by <a
+          href="https://www.instagram.com/dhanu_kulalzzz?hvrq=MWFqYjYzZ2k4eWhicw==" target="_blank"
+          rel="noopener noreferrer">Dhanush Kulal</a><span> | All rights reserved &copy; 2026</span></p>
     </div>
   </footer>
 
@@ -900,7 +1076,9 @@
           <div class="envelope-seal"><span>A&amp;R</span></div>
           <div class="envelope-glints"></div>
         </div>
-        <div class="kannada-reveal" hidden><img src="assets/kannada-invitation-card.jpg" alt="Original Kannada wedding invitation for Anusha and Rakshith"><a class="button button-primary" href="assets/kannada-invitation-card.jpg" target="_blank" rel="noopener">View full-size invitation</a></div>
+        <div class="kannada-reveal" hidden><img src="assets/kannada-invitation-card.jpg"
+            alt="Original Kannada wedding invitation for Anusha and Rakshith"><a class="button button-primary"
+            href="assets/kannada-invitation-card.jpg" target="_blank" rel="noopener">View full-size invitation</a></div>
         <p class="eyebrow invitation-label">Wedding invitation</p>
         <div class="invitation-flourish" aria-hidden="true">
           <svg class="icon">
@@ -957,7 +1135,10 @@
         <use href="#icon-close"></use>
       </svg>
     </button>
-    <div class="calendar-emblem" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><use href="#icon-calendar" /><path d="M7 13h2m2 0h2m2 0h2M7 16h2m2 0h2m2 0h2" /></svg></div>
+    <div class="calendar-emblem" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24">
+        <use href="#icon-calendar" />
+        <path d="M7 13h2m2 0h2m2 0h2M7 16h2m2 0h2m2 0h2" />
+      </svg></div>
     <p class="calendar-eyebrow">Anusha &amp; Rakshith</p>
     <h2 id="calendar-title">Save the date</h2>
     <p class="calendar-intro">A beautiful beginning. Be part of ours.</p>
@@ -968,9 +1149,23 @@
     </div>
     <p class="calendar-choice-label">Choose your calendar</p>
     <div class="calendar-options">
-      <a class="button button-outline" id="link-gcal" target="_blank" rel="noopener noreferrer"><span class="calendar-provider-icon" aria-hidden="true">G</span><span>Google Calendar<small>Save to your Google calendar</small></span><svg class="icon calendar-action-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7m0-7-10 10M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5" /></svg></a>
-      <button class="button button-outline" id="btn-download-ics" type="button"><span class="calendar-provider-icon" aria-hidden="true"><svg class="icon"><use href="#icon-calendar" /></svg></span><span>Apple Calendar / Outlook<small>Download a calendar invitation (.ics)</small></span><svg class="icon calendar-action-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M4 16v5h16v-5" /></svg></button>
-      <a class="button button-outline" id="link-yahoo-cal" target="_blank" rel="noopener noreferrer"><span class="calendar-provider-icon" aria-hidden="true">Y!</span><span>Yahoo Calendar<small>Save to your Yahoo calendar</small></span><svg class="icon calendar-action-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7m0-7-10 10M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5" /></svg></a>
+      <a class="button button-outline" id="link-gcal" target="_blank" rel="noopener noreferrer"><span
+          class="calendar-provider-icon" aria-hidden="true">G</span><span>Google Calendar<small>Save to your Google
+            calendar</small></span><svg class="icon calendar-action-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M14 3h7v7m0-7-10 10M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5" />
+        </svg></a>
+      <button class="button button-outline" id="btn-download-ics" type="button"><span class="calendar-provider-icon"
+          aria-hidden="true"><svg class="icon">
+            <use href="#icon-calendar" />
+          </svg></span><span>Apple Calendar / Outlook<small>Download a calendar invitation (.ics)</small></span><svg
+          class="icon calendar-action-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 3v12m-4-4 4 4 4-4M4 16v5h16v-5" />
+        </svg></button>
+      <a class="button button-outline" id="link-yahoo-cal" target="_blank" rel="noopener noreferrer"><span
+          class="calendar-provider-icon" aria-hidden="true">Y!</span><span>Yahoo Calendar<small>Save to your Yahoo
+            calendar</small></span><svg class="icon calendar-action-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M14 3h7v7m0-7-10 10M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5" />
+        </svg></a>
     </div>
   </dialog>
 
@@ -1020,13 +1215,20 @@
     </div>
   </dialog>
 
-  <audio id="wedding-audio-track" preload="none" loop></audio>
-  <button class="button button-primary button-small quick-pause" type="button" id="quick-pause" hidden>
-    <svg class="icon" aria-hidden="true">
-      <use href="#icon-music"></use>
-    </svg>
-    Pause music
-  </button>
+  <audio id="wedding-audio-track" src="assets/wedding-song.mp3" preload="auto" loop></audio>
+  <div class="quick-music-controls" id="quick-music-controls">
+    <button class="quick-pause" type="button" id="quick-pause" aria-label="Play music" title="Play music"
+      aria-pressed="false">
+      <svg class="icon" aria-hidden="true">
+        <use href="#icon-play"></use>
+      </svg>
+    </button>
+    <button class="quick-stop" type="button" id="quick-stop" aria-label="Stop music" title="Stop music" hidden>
+      <svg class="icon" aria-hidden="true">
+        <use href="#icon-stop"></use>
+      </svg>
+    </button>
+  </div>
 </body>
 
 </html>

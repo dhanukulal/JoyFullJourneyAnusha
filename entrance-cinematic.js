@@ -49,6 +49,7 @@
     if (state !== 'closed' || !ready) return;
     setState('opening'); skipButton.focus({ preventScroll: true }); doorButton.disabled = true; doorButton.setAttribute('aria-hidden', 'true');
     status.textContent = 'Opening the wedding doors.'; timer = setTimeout(settleOpened, duration());
+    document.dispatchEvent(new CustomEvent('wedding:doors-open'));
   }
   function closeDoors() {
     if (state !== 'opened') return;
@@ -103,6 +104,7 @@
     entrance.addEventListener('cancel', event => { event.preventDefault(); finish(); });
     entrance.addEventListener('close', () => { if (currentRun === runId) finish(); });
     document.addEventListener('focusin', keepFocusInside);
+    document.dispatchEvent(new CustomEvent('wedding:entrance-start'));
     try {
       entrance.showModal(); document.documentElement.classList.add('entrance-active');
       Object.assign(document.body.style, { position: 'fixed', top: `-${scrollY}px`, width: '100%' });
